@@ -1,0 +1,37 @@
+SEVERITY of Effects of Failure Mode,,
+Effect,Criteria,Ranking
+Hazardous-without warning,"·       May endanger machine, or operator",10
+,·       Affects safe operation of product / production and / or involves non-compliance with government regulation,
+,·       Failure will occur without warning,
+Hazardous-with warning,"·       May endanger machine, or operator",9
+,·       Affects safe operation of product / production and / or involves non-compliance with government regulation,
+,·       Failure will occur with warning,
+Very High,·       Major disruption to production,8
+,·       100% of production may have to be scrapped,
+,·       Product / equipment inoperable - loss of primary function,
+,·       Customer very dissatisfied,
+High,·       Minor disruption to production,7
+,·       Production may have to be sorted and a portion (<100%) scrapped,
+,"·       Product / equipment operable, but at significantly reduced level of performance, ie. only primary function(s)",
+,·       Customer dissatisfied,
+Moderate,·       Minor disruption to production,6
+,·       A portion of production may have to be scrapped (<100%) - no sorting,
+,"·       Product / equipment operable, but at reduced level of performance (some secondary functions inoperable)",
+,·       Customer dissatisfied,
+Low,·       Minor disruption to production,5
+,·       100% of production may have to be re-worked,
+,"·       Product / equipment operable, but at slightly reduced level of performance",
+,·       Some customers dissatisfied,
+Very Low,·       Minor disruption to production,4
+,·       Production may have to be sorted and a portion (<100%) re-worked,
+,·       Minor non-conformance to production specification,
+,·       Defect noticed by average customer,
+Minor,·       Minor disruption to production,3
+,·              A portion of production may have to be re-worked (<100%) - on-line (not in station),
+,·       Minor non-conformance to production specification,
+,·       Defect noticed by average customer,
+Very Minor,·       Minor disruption to production,2
+,·              A portion of production may have to be re-worked (<100%) - on-line (in station),
+,·       Minor non-conformance to production specification,
+,·       Defect noticed by discriminating customer,
+,·       No effect,1

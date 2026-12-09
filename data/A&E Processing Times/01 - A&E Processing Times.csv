@@ -1,0 +1,56 @@
+,A&E Processing time,Time of week,,,Pass 5hr target?,Time of week.
+The processing times for,5,Weekdays,,The same data is shown,Yes,Weekdays
+patients visiting the A&E,2.75,Weekdays,,here in Attribute format.,Yes,Weekdays
+department are shown here,2.75,Weekdays,,Each time has been compared,Yes,Weekdays
+"in hours, to the nearest",4.5,Weekdays,,to a target of 5 hours,Yes,Weekdays
+quarter of an hour.,2.75,Weekdays,,maximum processing time.,Yes,Weekdays
+,3.25,Weekdays,,"A ""Yes"" indicates less than 5 hours",Yes,Weekdays
+,6.5,Weekdays,,"A ""No"" indicates more than 5 hours",No,Weekdays
+,2.75,Weekdays,,,Yes,Weekdays
+,1.25,Weekdays,,,Yes,Weekdays
+,1,Weekdays,,,Yes,Weekdays
+,5.25,Weekdays,,,No,Weekdays
+,2.75,Weekdays,,,Yes,Weekdays
+,2,Weekdays,,,Yes,Weekdays
+,1.75,Weekdays,,,Yes,Weekdays
+,4.25,Weekdays,,,Yes,Weekdays
+,2.5,Weekdays,,,Yes,Weekdays
+,4.25,Weekdays,,,Yes,Weekdays
+,6.25,Weekdays,,,No,Weekdays
+,3.5,Weekdays,,,Yes,Weekdays
+,6.25,Weekdays,,,No,Weekdays
+,1.75,Weekdays,,,Yes,Weekdays
+,6.5,Weekdays,,,No,Weekdays
+,2.75,Weekdays,,,Yes,Weekdays
+,2.25,Weekdays,,,Yes,Weekdays
+,2,Weekdays,,,Yes,Weekdays
+,4.25,Weekdays,,,Yes,Weekdays
+,0.75,Weekdays,,,Yes,Weekdays
+,2.5,Weekdays,,,Yes,Weekdays
+,3.75,Weekdays,,,Yes,Weekdays
+,1.75,Weekdays,,,Yes,Weekdays
+,5,Weekends,,,Yes,Weekends
+,3.75,Weekends,,,Yes,Weekends
+,3.25,Weekends,,,Yes,Weekends
+,4.5,Weekends,,,Yes,Weekends
+,3.75,Weekends,,,Yes,Weekends
+,4.25,Weekends,,,Yes,Weekends
+,4.5,Weekends,,,Yes,Weekends
+,3.75,Weekends,,,Yes,Weekends
+,5.75,Weekends,,,No,Weekends
+,5,Weekends,,,Yes,Weekends
+,4.25,Weekends,,,Yes,Weekends
+,3.75,Weekends,,,Yes,Weekends
+,2,Weekends,,,Yes,Weekends
+,9.25,Weekends,,,No,Weekends
+,3.75,Weekends,,,Yes,Weekends
+,3.5,Weekends,,,Yes,Weekends
+,5.25,Weekends,,,No,Weekends
+,7.25,Weekends,,,No,Weekends
+,3.5,Weekends,,,Yes,Weekends
+,4.25,Weekends,,,Yes,Weekends
+,1.75,Weekends,,,Yes,Weekends
+,8,Weekends,,,No,Weekends
+,5.75,Weekends,,,No,Weekends
+,4.25,Weekends,,,Yes,Weekends
+,10,Weekends,,,No,Weekends

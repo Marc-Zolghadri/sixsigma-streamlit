@@ -1,0 +1,18 @@
+SEVERITY of Effects of Failure Mode,,
+Effect,Criteria,Ranking
+Hazardous-without warning,·       Very high severity ranking when a potential failure mode affects safe product operation and / or involves non-compliance with government regulation without warning,10
+Hazardous-with warning,·       Very high severity ranking when a potential failure mode affects safe product operation and / or involves non-compliance with government regulation with warning,9
+Very High,"·       Product / item inoperable, with loss of primary function",8
+High,"·       Product / item operable, but at a reduced level of performance",7
+,·       Customer dissatisfied,
+Moderate,"·       Product / item operable, but comfort / convenience item(s) inoperable",6
+,·       Customer dissatisfied,
+Low,"·       Product / item operable, but comfort / convenience item(s) operable at a reduced level of performance",5
+,·       Customer experiences some dissatisfaction,
+Very Low,·       Fit & finish / squeak & rattle item does not conform,4
+,·       Defect noticed by most customers,
+Minor,·       Fit & finish / squeak & rattle item does not conform,3
+,·       Defect noticed by average customers,
+Very Minor,·       Fit & finish / squeak & rattle item does not conform,2
+,·       Defect noticed by discriminating customer,
+,·       No effect,1

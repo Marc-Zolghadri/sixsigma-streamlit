@@ -1,0 +1,9 @@
+Guide de l exercice,
+Objectif,"Identifier tendance, saisonnalite et residus dans JMP 19 Student"
+Variable a analyser,Taux de defauts (%)
+Temps,Temps (mois) : numerique continue
+Saison,Mois de l annee : numerique nominale dans JMP
+Etape 1,"Graph Builder : Temps en X, Taux en Y, points + ligne"
+Etape 2,Fit Model : Y = Taux ; effets = Temps et Mois de l annee
+Etape 3,Standard Least Squares : verifier pente et effets saisonniers
+Etape 4,Enregistrer les valeurs predites et les residus via triangle rouge

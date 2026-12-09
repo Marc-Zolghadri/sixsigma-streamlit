@@ -1,0 +1,12 @@
+OCCURRENCE of Failure Mode,,,
+Probability of Failure,Possible Failure Rates,CpK,Ranking
+Very High: Failure is almost inevitable,³ 1 in 2,< 0.33,10
+,1 in 3,³ 0.33,9
+High: Generally associated with processes similar to previous processes that have often failed,1 in 8,³ 0.51,8
+,1 in 20,³ 0.67,7
+"Moderate: Generally associated with processes similar to previous processes which have experienced occasional failures, but not in major proportions",1 in 80,³ 0.83,6
+,1 in 400,³ 1.00,5
+,"1 in 2,000",³ 1.17,4
+Low: Isolated failures associated with similar processes,"1 in 15,000",³ 1.33,3
+Very Low: Only isolated failures associated with almost identical processes,"1 in 150,000",³ 1.50,2
+Remote: Failure is unlikely.  No failures ever associated with almost identical processes.,"£ 1 in 1,500,000",³ 1.67,1

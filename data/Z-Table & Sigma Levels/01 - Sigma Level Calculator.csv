@@ -1,0 +1,39 @@
+,,,,,,,,,
+,,,,,,,,,
+,Sigma Level Calculator,,,,,,,,
+,This Sigma Level calculator has three options depending on the data you have.,,,,,,,,
+,,,,,,,,,
+,1:  If you have data that only represents the short term performance of the process:,,,,,,,,
+,,,,,,,,,
+,,Enter the proportion of failures here:,,,,0.21,  (NB: 20% should be entered as 0.2 etc.),,
+,,,,,,,,,
+,,The Short Term Sigma Level (Zst) is:,,,,0.8064210277920867,,,
+,,,,,,,,,
+,,"Without further data, only an estimate of the Long Term Sigma Level (Zlt) can be made,",,,,,,,
+,,by subtracting 1.5 Sigma (a typical Sigma Shift).,,,,,,,
+,,"So, your Long Term Sigma Level could be around:",,,,,0.8064210277920867,- 1.5 =,-0.6935789722079133
+,,,,,,,,,
+,,,,,,,,,
+,"2:  If you have data that represents the long term performance of the process, ",,,,,,,,
+,and the short term cannot be seperated out (with a capabilty analysis or similar):,,,,,,,,
+,,,,,,,,,
+,,Enter the proportion of failures here:,,,,0.2,  (NB: 20% should be entered as 0.2 etc.),,
+,,,,,,,,,
+,,The Long Term Sigma level (Zlt) is:,,,,0.8416210418690409,,,
+,,,,,,,,,
+,,"Without further information that will enable the short term performance within your data to be identified,",,,,,,,
+,,an estimate of the Short Term Sigma Level can be made by adding 1.5 Sigma (a typical Sigma Shift),,,,,,,
+,,,,,,,,,
+,,"So, your Short Term Sigma Level could be around:",,,,,0.8416210418690409,+ 1.5 =,2.3416210418690406
+,,,,,,,,,
+,3:  If you have data from both the short and long term performance of the process:,,,,,,,,
+,,,,,,,,,
+,,Enter the proportion of failures in the short term here:,,,,,0.2,,A high Sigma Shift indicates that there is a
+,,,,,,,,,opportunity to improve the performance of the
+,,Enter the proportion of failures in the long term here:,,,,,0.3,,existing process through improved control.
+,,,,,,,,,
+,,,The Short Term Sigma level (Zst) is:,,,,0.8416210418690409,,A low Sigma Shift indicates that the process
+,,,,,,,,,is already being controlled to the best of its
+,,,The Long Term Sigma level (Zlt) is:,,,,0.5244004580122144,,potential and that any further improvements
+,,,,,,,,,are only likely to be possible through process
+,,,The Sigma Shift of the process is:,,,,0.3172205838568265,,or product redesign.

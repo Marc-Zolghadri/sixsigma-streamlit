@@ -1,0 +1,12 @@
+Likelihood of DETECTION of the Failure Mode,,
+Detection,Criteria,Ranking
+Absolute Uncertainty,Design Control will not and / or can not detect a potential cause mechanism and subsequent failure mode; or there is no design control,10
+Very Remote,Very remote chance the design control will detect a potential cause / mechanism and subsequent failure mode,9
+Remote,Remote chance the design control will detect a potential cause / mechanism and subsequent failure mode,8
+Very Low,Very low chance the design control will detect a potential cause / mechanism and subsequent failure mode,7
+Low,Low chance the design control will detect a potential cause / mechanism and subsequent failure mode,6
+Moderate,Moderate chance the design control will detect a potential cause / mechanism and subsequent failure mode,5
+Moderately High,Moderately high chance the design control will detect a potential cause / mechanism and subsequent failure mode,4
+High,High chance the design control will detect a potential cause / mechanism and subsequent failure mode,3
+Very High,Very high chance the design control will detect a potential cause / mechanism and subsequent failure mode,2
+Almost Certain,Design control will almost certainly detect a potential cause / mechanism and subsequent failure mode,1
