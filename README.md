@@ -12,7 +12,8 @@ organisés selon la démarche **DMAIC**, sans logiciel à installer.
 | D · Définir | Charte de projet, diagramme de Pareto |
 | M · Mesurer | Statistiques descriptives, capabilité, niveaux sigma (Z ↔ PPM), Gage R&R croisé |
 | A · Analyser | IC et tests pour 1 moyenne, 1 proportion, 2 moyennes, 2 proportions, 2 variances ; taille d'échantillon ; normalité ; ANOVA ; corrélation et régression |
-| I · Innover / Améliorer | Plans d'expériences 2ᵏ (avec simulateur de laminage), AMDE |
+| I · Innover / Améliorer | AMDE |
+| Plans d'expériences (DOE) | Introduction ; plan factoriel complet 2ᵏ en 3 étapes (construire, analyser, graphiques et optimisation) ; exemple guidé du laminage. Section prévue pour accueillir les plans fractionnaires et les surfaces de réponse |
 | C · Contrôler | Cartes de contrôle I-MR, X̄-R, X̄-S, p, np, u, c avec règles de détection |
 | Ressources | Les 40 jeux de données du cours |
 
@@ -62,5 +63,6 @@ Hébergé gratuitement sur [Streamlit Community Cloud](https://share.streamlit.i
 - `lib/inference.py` — calculs d'intervalles de confiance et de tests (sans interface)
 - `lib/calc.py` — écrans des calculateurs IC / tests
 - `lib/distributions.py`, `lib/spc.py`, `lib/plots.py` — lois, cartes de contrôle, graphiques
+- `lib/doe.py`, `lib/doe_ui.py` — plans d'expériences : construction, ajustement (effets, ANOVA, Lenth, courbure), graphiques
 
 Usage pédagogique : vérifier les conditions d'application des méthodes avant toute décision sur un procédé réel.
