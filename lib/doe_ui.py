@@ -12,7 +12,7 @@ from lib.data import table_input, numeric_columns
 from lib.plots import layout, _rgba
 from lib.ui import ARDOISE, ORANGE, BLEU, VERT, GRIS, ROUGE
 
-SECTION = "pages/52_plans_experiences/"
+SECTION = "pages/65_plans_experiences/"
 PAGE_BUILD = SECTION + "10_factoriel_construire.py"
 PAGE_ANALYSE = SECTION + "11_factoriel_analyser.py"
 PAGE_GRAPHS = SECTION + "12_factoriel_graphiques.py"
