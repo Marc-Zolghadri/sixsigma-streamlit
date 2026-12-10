@@ -63,6 +63,26 @@ with right:
         layout(fig, "Diagramme quantile-quantile (Q-Q)", "Quantiles théoriques N(0,1)", "Valeurs observées",
                height=340, legend=False)
         st.plotly_chart(fig, width="stretch")
+    with st.expander("Droite de Henry (méthode du cours)", icon=":material/show_chart:"):
+        xsrt = np.sort(x)
+        i = np.arange(1, n + 1)
+        Fi = (i - 0.375) / (n + 0.25)
+        zi = stats.norm.ppf(Fi)
+        rH = np.corrcoef(xsrt, zi)[0, 1]
+        hc1, hc2 = st.columns([1, 1.4])
+        with hc1:
+            st.dataframe(pd.DataFrame({"i": i, "xᵢ (trié)": xsrt, "Fᵢ": np.round(Fi, 4), "zᵢ": np.round(zi, 4)}),
+                         hide_index=True, height=300, width="stretch")
+        with hc2:
+            fig = go.Figure()
+            fig.add_scatter(x=xsrt, y=zi, mode="markers", marker=dict(color=ARDOISE, size=7), name="(xᵢ, zᵢ)")
+            xl = np.array([xsrt.min(), xsrt.max()])
+            fig.add_scatter(x=xl, y=(xl - m) / s, mode="lines", line=dict(color=ORANGE, width=2), name="z = (x − x̄)/s")
+            layout(fig, f"Droite de Henry — r = {rH:.4f}", "Valeur xᵢ", "zᵢ = Φ⁻¹(Fᵢ)", height=300, legend=False)
+            st.plotly_chart(fig, width="stretch")
+        st.caption("Fᵢ = (i − 0,375)/(n + 0,25) ; zᵢ est le quantile de la loi normale centrée réduite tel que Φ(zᵢ) = Fᵢ. "
+                   "Si les points sont alignés, la normalité est plausible ; la droite coupe z = 0 en x̄ et a pour pente 1/s. "
+                   "Voir aussi la page « Khi-deux d'ajustement ».")
     c = st.columns(4)
     c[0].metric("n", n)
     c[1].metric("Moyenne", fmt(m))

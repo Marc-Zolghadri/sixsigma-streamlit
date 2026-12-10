@@ -8,9 +8,18 @@ from scipy import stats
 
 from lib.data import table_input, numeric_columns
 from lib.plots import layout
+from lib.spc import D2
 from lib.ui import header, box, fmt, method, ARDOISE, ORANGE, BLEU, VERT, GRIS
 
-header("Étude Gage R&R croisée (méthode ANOVA)",
+# d₂* pour une seule étendue (g = 1) de m valeurs (tables AIAG) ; au-delà de 20, d₂ suffit
+_D2S = {2: 1.41, 3: 1.91, 4: 2.24, 5: 2.48, 6: 2.67, 7: 2.83, 8: 2.96, 9: 3.08, 10: 3.18, 11: 3.27, 12: 3.35,
+        13: 3.42, 14: 3.49, 15: 3.55, 16: 3.61, 17: 3.66, 18: 3.71, 19: 3.76, 20: 3.81}
+
+
+def d2_star(m: int) -> float:
+    return _D2S.get(m, D2.get(m, 3.93))
+
+header("Étude Gage R&R croisée",
        "Évaluer si le système de mesure est adapté : répétabilité (instrument) et reproductibilité (opérateurs).")
 
 left, right = st.columns([1, 1.7], gap="large")
@@ -32,6 +41,10 @@ with left:
         tv = pd.to_numeric(df["Tolerance"], errors="coerce").dropna()
         tol_default = float(tv.iloc[0]) if len(tv) else 0.0
     tol = st.number_input("Tolérance (LSS − LSI), facultatif", 0.0, value=tol_default, format="%.6g", key="grr_tol")
+    meth = st.radio("Méthode de calcul", ["ANOVA (Minitab)", "Moyennes et étendues (AIAG)"], key="grr_meth",
+                    help="La méthode des moyennes et étendues est celle du manuel MSA de l'AIAG et du cours MSPR ; "
+                         "elle ne sépare pas l'interaction pièce × opérateur.")
+    aiag = meth.startswith("Moyennes")
     k = st.radio("Étendue de l'étude", ["6 σ", "5,15 σ"], horizontal=True, key="grr_k")
     kk = 6.0 if k == "6 σ" else 5.15
 
@@ -71,6 +84,16 @@ else:
     var_op = max(0, (mso - mspo) / (p * r))
     var_int = max(0, (mspo - mse) / r)
     var_part = max(0, (msp - mspo) / (o * r))
+if aiag:
+    # Méthode des moyennes et étendues (AIAG MSA, 4e éd.)
+    rbar_o = d.groupby(["O", "P"])["Y"].agg(lambda v: v.max() - v.min()).groupby("O").mean()
+    rbb = rbar_o.mean()
+    xdiff = mo.max() - mo.min()
+    rp = mp.max() - mp.min()
+    var_rep = (rbb / D2[r]) ** 2 if r in D2 else float(d.groupby(["P", "O"])["Y"].var().mean())
+    var_op = max(0.0, (xdiff / d2_star(o)) ** 2 - var_rep / (p * r))
+    var_int = 0.0
+    var_part = (rp / d2_star(p)) ** 2
 var_repro = var_op + var_int
 var_grr = var_rep + var_repro
 var_tot = var_grr + var_part
@@ -91,17 +114,23 @@ pct = np.sqrt(var_grr / var_tot) * 100
 ndc = max(1, int(np.floor(1.41 * np.sqrt(var_part / var_grr)))) if var_grr > 0 else 99
 
 with right:
-    c = st.columns(3 if tol > 0 else 2)
+    c = st.columns(4 if tol > 0 else 3)
     c[0].metric("% R&R (variation d'étude)", f"{pct:.1f} %")
     c[1].metric("Nombre de catégories distinctes", ndc)
+    ratio = np.sqrt(var_grr / var_part) if var_part > 0 else float("inf")
+    c[2].metric("σ R&R / σ pièces", fmt(ratio, 3),
+                help="Rapport utilisé dans le cours MSPR : au-delà de 1, l'instrument varie plus que les pièces.")
     if tol > 0:
-        c[2].metric("% R&R / tolérance", f"{kk * np.sqrt(var_grr) / tol * 100:.1f} %")
+        c[3].metric("% R&R / tolérance", f"{kk * np.sqrt(var_grr) / tol * 100:.1f} %")
     verdict = ("acceptable (< 10 %)" if pct < 10 else "acceptable sous conditions (10 – 30 %)" if pct <= 30
                else "non acceptable (> 30 %)")
     box(f"Système de mesure <b>{verdict}</b> selon le critère AIAG. Nombre de catégories distinctes = {ndc} "
         f"({'≥ 5 : discrimination suffisante' if ndc >= 5 else '< 5 : le système ne distingue pas assez les pièces'}).",
         "ok" if pct < 10 and ndc >= 5 else "")
     st.dataframe(tab, hide_index=True, width="stretch")
+    if aiag:
+        st.caption(f"R̄̄ = {fmt(rbb)} ; X̄diff (opérateurs) = {fmt(xdiff)} ; Rp (moyennes des pièces) = {fmt(rp)} ; "
+                   f"d₂({r}) = {D2.get(r, '—')}, d₂*({o}) = {d2_star(o)}, d₂*({p}) = {d2_star(p)}.")
     with st.expander("Tableau d'ANOVA", icon=":material/table:"):
         st.dataframe(pd.DataFrame([(s, df_, fmt(ss), fmt(ms), fmt(f, 4) if f else "", f"{pv:.4f}" if pv is not None else "")
                                    for s, df_, ss, ms, f, pv in anova],
@@ -134,6 +163,11 @@ method(r"""
 Plan croisé : $p$ pièces × $o$ opérateurs × $r$ répétitions. Les variances sont estimées à partir des carrés moyens de l'ANOVA :
 $\sigma^2_{rép} = CM_E$, $\sigma^2_{op} = \dfrac{CM_O - CM_{PO}}{pr}$, $\sigma^2_{PO} = \dfrac{CM_{PO}-CM_E}{r}$, $\sigma^2_{pièce} = \dfrac{CM_P - CM_{PO}}{or}$
 (valeurs négatives ramenées à 0 ; interaction regroupée avec l'erreur si p > 0,25, comme Minitab).
+
+**Méthode des moyennes et étendues (AIAG)** : $\sigma_{rép} = \bar{\bar R}/d_2(r)$ ;
+$\sigma_{op} = \sqrt{(\bar X_{diff}/d_2^*(o))^2 - \sigma^2_{rép}/(p\,r)}$ ; $\sigma_{pièce} = R_p/d_2^*(p)$, où
+$\bar X_{diff}$ est l'étendue des moyennes des opérateurs et $R_p$ celle des moyennes des pièces. Elle ne sépare pas
+l'interaction pièce × opérateur (ANOVA nécessaire pour cela).
 
 Critères AIAG : % R&R < 10 % acceptable, 10 à 30 % selon l'usage, > 30 % à améliorer ; nombre de catégories distinctes
 $= \lfloor 1{,}41\,\sigma_{pièce}/\sigma_{R\&R} \rfloor \ge 5$.

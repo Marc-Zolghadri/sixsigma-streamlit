@@ -33,103 +33,138 @@ def sigma_within(x, groups=None):
 
 # ───────────────────────────── Cartes ─────────────────────────────
 
-def chart_imr(x):
+def _base(base, n):
+    """Masque des points qui servent au calcul des limites (phase 1, points exclus)."""
+    if base is None:
+        return np.ones(n, bool)
+    b = np.asarray(base, bool)
+    if b.sum() < 2:
+        raise ValueError("Il faut au moins 2 points pour calculer les limites.")
+    return b
+
+
+def chart_imr(x, base=None):
     x = np.asarray(x, float)
+    b = _base(base, len(x))
     mr = np.abs(np.diff(x))
-    mrbar = mr.mean()
+    mr_ok = b[1:] & b[:-1]          # étendue mobile entre deux points retenus
+    if mr_ok.sum() < 1:
+        raise ValueError("Pas assez de points consécutifs retenus pour les étendues mobiles.")
+    mrbar = mr[mr_ok].mean()
     sig = mrbar / D2[2]
-    cl = x.mean()
+    cl = x[b].mean()
     i_chart = dict(y=x, cl=cl, ucl=np.full(len(x), cl + 3 * sig), lcl=np.full(len(x), cl - 3 * sig), sigma=np.full(len(x), sig))
     mr_chart = dict(y=np.r_[np.nan, mr], cl=mrbar, ucl=np.full(len(x), 3.267 * mrbar), lcl=np.zeros(len(x)), sigma=None)
     return i_chart, mr_chart
 
 
-def chart_xbar(groups, kind="R"):
+def chart_xbar(groups, kind="R", base=None):
+    """Cartes X̄-R ou X̄-S. Les tailles de sous-groupes peuvent varier : limites propres à chaque sous-groupe.
+
+    X̄-R à tailles variables : σ̂ = moyenne des R_i / d₂(n_i) ; LC(R)_i = d₂(n_i) σ̂ ; LCS(R)_i = D₄(n_i) d₂(n_i) σ̂.
+    Avec des tailles constantes, on retrouve exactement σ̂ = R̄ / d₂ et LCS(R) = D₄ R̄.
+    """
     groups = [np.asarray(g, float) for g in groups]
+    groups = [g[~np.isnan(g)] for g in groups]
     n = np.array([len(g) for g in groups])
+    if n.min() < 2:
+        raise ValueError("Chaque sous-groupe doit contenir au moins 2 valeurs.")
+    b = _base(base, len(groups))
     xbar = np.array([g.mean() for g in groups])
-    xbb = np.sum(xbar * n) / n.sum()
+    xbb = np.sum(xbar[b] * n[b]) / n[b].sum()
     if kind == "R":
-        if len(set(n)) != 1:
-            raise ValueError("La carte X̄-R nécessite des sous-groupes de même taille (utilisez X̄-S).")
-        k = int(n[0])
-        if k not in D2:
-            raise ValueError("Taille de sous-groupe entre 2 et 25 requise.")
+        if n.max() > 25:
+            raise ValueError("Taille de sous-groupe entre 2 et 25 requise (au-delà, utilisez X̄-S).")
         r = np.array([g.max() - g.min() for g in groups])
-        rbar = r.mean()
-        sig = rbar / D2[k]
-        d3 = D3_[k]
-        D3, D4 = max(0.0, 1 - 3 * d3 / D2[k]), 1 + 3 * d3 / D2[k]
+        d2 = np.array([D2[int(k)] for k in n])
+        d3 = np.array([D3_[int(k)] for k in n])
+        sig = float(np.mean(r[b] / d2[b]))
         se = sig / np.sqrt(n)
         top = dict(y=xbar, cl=xbb, ucl=xbb + 3 * se, lcl=xbb - 3 * se, sigma=se)
-        bot = dict(y=r, cl=rbar, ucl=np.full(len(r), D4 * rbar), lcl=np.full(len(r), D3 * rbar), sigma=None)
+        clr = d2 * sig
+        bot = dict(y=r, cl=clr if len(set(n)) > 1 else float(clr[0]), ucl=clr + 3 * d3 * sig,
+                   lcl=np.maximum(0, clr - 3 * d3 * sig), sigma=None)
         return top, bot, sig
     s = np.array([g.std(ddof=1) for g in groups])
     c4s = np.array([c4(int(k)) for k in n])
-    sig = np.mean(s / c4s) if len(set(n)) == 1 else math.sqrt(np.sum((n - 1) * s**2) / np.sum(n - 1)) / c4(int(np.sum(n - 1)) + 1)
+    nb, sb = n[b], s[b]
+    sig = (np.mean(sb / c4s[b]) if len(set(nb)) == 1
+           else math.sqrt(np.sum((nb - 1) * sb**2) / np.sum(nb - 1)) / c4(int(np.sum(nb - 1)) + 1))
     se = sig / np.sqrt(n)
     top = dict(y=xbar, cl=xbb, ucl=xbb + 3 * se, lcl=xbb - 3 * se, sigma=se)
     sbar_i = c4s * sig
     w = 3 * sig * np.sqrt(1 - c4s**2)
-    bot = dict(y=s, cl=float(np.mean(sbar_i)), ucl=sbar_i + w, lcl=np.maximum(0, sbar_i - w), sigma=None)
+    bot = dict(y=s, cl=sbar_i if len(set(n)) > 1 else float(sbar_i[0]), ucl=sbar_i + w,
+               lcl=np.maximum(0, sbar_i - w), sigma=None)
     return top, bot, sig
 
 
-def chart_p(defectives, sizes, kind="p"):
+def chart_p(defectives, sizes, kind="p", base=None, nbar=False):
+    """Carte p (limites variables, ou constantes avec n̄ si nbar=True) ou np."""
     d, n = np.asarray(defectives, float), np.asarray(sizes, float)
-    pbar = d.sum() / n.sum()
+    b = _base(base, len(d))
+    pbar = d[b].sum() / n[b].sum()
     if kind == "np":
         if len(set(n)) != 1:
             raise ValueError("La carte np nécessite des échantillons de même taille (utilisez la carte p).")
         se = math.sqrt(n[0] * pbar * (1 - pbar))
         cl = n[0] * pbar
         return dict(y=d, cl=cl, ucl=np.full(len(d), cl + 3 * se), lcl=np.full(len(d), max(0, cl - 3 * se)), sigma=None)
-    se = np.sqrt(pbar * (1 - pbar) / n)
+    nn = np.full(len(n), n[b].mean()) if nbar else n
+    se = np.sqrt(pbar * (1 - pbar) / nn)
     return dict(y=d / n, cl=pbar, ucl=pbar + 3 * se, lcl=np.maximum(0, pbar - 3 * se), sigma=se)
 
 
-def chart_u(defects, units, kind="u"):
+def chart_u(defects, units, kind="u", base=None, nbar=False):
     c, n = np.asarray(defects, float), np.asarray(units, float)
-    ubar = c.sum() / n.sum()
+    b = _base(base, len(c))
     if kind == "c":
-        cbar = c.mean()
+        cbar = c[b].mean()
         return dict(y=c, cl=cbar, ucl=np.full(len(c), cbar + 3 * math.sqrt(cbar)),
                     lcl=np.full(len(c), max(0, cbar - 3 * math.sqrt(cbar))), sigma=None)
-    se = np.sqrt(ubar / n)
+    ubar = c[b].sum() / n[b].sum()
+    nn = np.full(len(n), n[b].mean()) if nbar else n
+    se = np.sqrt(ubar / nn)
     return dict(y=c / n, cl=ubar, ucl=ubar + 3 * se, lcl=np.maximum(0, ubar - 3 * se), sigma=se)
 
 
-def rules(ch: dict, which=(1, 2, 3, 4)) -> dict[int, list[int]]:
+def rules(ch: dict, which=(1, 2, 3, 4), run: int = 9, trend: int = 6) -> dict[int, list[int]]:
     """Règles de détection (indices 0-based des points signalés).
 
     1 : point hors des limites à 3σ
-    2 : 9 points consécutifs du même côté de la ligne centrale
-    3 : 6 points consécutifs strictement croissants ou décroissants
+    2 : `run` points consécutifs du même côté de la ligne centrale (9 selon Nelson ; 8 dans le cours MSPR)
+    3 : `trend` points consécutifs strictement croissants ou décroissants (6 selon Nelson ; 8 dans le cours MSPR)
     4 : 2 points sur 3 au-delà de 2σ, du même côté (si σ de la statistique disponible)
+    5 : 4 points sur 5 au-delà de 1σ, du même côté (si σ de la statistique disponible)
     """
     y = np.asarray(ch["y"], float)
-    cl = ch["cl"]
+    clv = np.asarray(ch["cl"], float) * np.ones(len(y))
     ucl, lcl = np.asarray(ch["ucl"], float), np.asarray(ch["lcl"], float)
     out = {k: [] for k in which}
     ok = ~np.isnan(y)
     if 1 in which:
         out[1] = [i for i in range(len(y)) if ok[i] and (y[i] > ucl[i] + 1e-12 or y[i] < lcl[i] - 1e-12)]
     if 2 in which:
-        side = np.sign(y - cl)
-        for i in range(8, len(y)):
-            w = side[i - 8:i + 1]
-            if ok[i - 8:i + 1].all() and (np.all(w > 0) or np.all(w < 0)):
+        side = np.sign(y - clv)
+        k = run - 1
+        for i in range(k, len(y)):
+            w = side[i - k:i + 1]
+            if ok[i - k:i + 1].all() and (np.all(w > 0) or np.all(w < 0)):
                 out[2].append(i)
     if 3 in which:
         d = np.sign(np.diff(y))
-        for i in range(5, len(y)):
-            w = d[i - 5:i]
-            if ok[i - 5:i + 1].all() and (np.all(w > 0) or np.all(w < 0)):
+        k = trend - 1
+        for i in range(k, len(y)):
+            w = d[i - k:i]
+            if ok[i - k:i + 1].all() and (np.all(w > 0) or np.all(w < 0)):
                 out[3].append(i)
-    if 4 in which and ch.get("sigma") is not None:
+    if ch.get("sigma") is not None:
         sig = np.asarray(ch["sigma"], float) * np.ones(len(y))
-        hi, lo = y > cl + 2 * sig, y < cl - 2 * sig
-        for i in range(2, len(y)):
-            if hi[i - 2:i + 1].sum() >= 2 and hi[i] or lo[i - 2:i + 1].sum() >= 2 and lo[i]:
-                out[4].append(i)
+        for r, (m, k, z) in {4: (2, 3, 2), 5: (4, 5, 1)}.items():
+            if r not in which:
+                continue
+            hi, lo = y > clv + z * sig, y < clv - z * sig
+            for i in range(k - 1, len(y)):
+                if hi[i - k + 1:i + 1].sum() >= m and hi[i] or lo[i - k + 1:i + 1].sum() >= m and lo[i]:
+                    out[r].append(i)
     return out
