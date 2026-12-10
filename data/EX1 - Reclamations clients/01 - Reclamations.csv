@@ -1,0 +1,201 @@
+N° réclamation,Date,Type de réclamation,Région
+1,05/01/2026,Pièce non conforme,Nord
+2,06/01/2026,Retard de livraison,Sud
+3,07/01/2026,Retard de livraison,Nord
+4,08/01/2026,Retard de livraison,Nord
+5,09/01/2026,Pièce non conforme,Nord
+6,10/01/2026,Pièce non conforme,Sud
+7,11/01/2026,Erreur de facturation,Sud
+8,12/01/2026,Pièce non conforme,Est
+9,13/01/2026,Retard de livraison,Sud
+10,14/01/2026,Mauvaise référence livrée,Sud
+11,15/01/2026,Erreur de facturation,Ouest
+12,16/01/2026,Pièce non conforme,Sud
+13,17/01/2026,Retard de livraison,Nord
+14,18/01/2026,Retard de livraison,Nord
+15,19/01/2026,Emballage abîmé,Est
+16,20/01/2026,Retard de livraison,Est
+17,21/01/2026,Erreur de facturation,Sud
+18,22/01/2026,Mauvaise référence livrée,Nord
+19,23/01/2026,Retard de livraison,Nord
+20,24/01/2026,Retard de livraison,Nord
+21,25/01/2026,Mauvaise référence livrée,Ouest
+22,26/01/2026,Pièce non conforme,Nord
+23,27/01/2026,Erreur de facturation,Ouest
+24,28/01/2026,Emballage abîmé,Ouest
+25,29/01/2026,Emballage abîmé,Est
+26,30/01/2026,Retard de livraison,Nord
+27,31/01/2026,Retard de livraison,Nord
+28,01/02/2026,Retard de livraison,Nord
+29,02/02/2026,Retard de livraison,Nord
+30,03/02/2026,Emballage abîmé,Est
+31,04/02/2026,Erreur de facturation,Ouest
+32,05/02/2026,Pièce non conforme,Est
+33,06/02/2026,Mauvaise référence livrée,Nord
+34,07/02/2026,Pièce non conforme,Nord
+35,08/02/2026,Erreur de facturation,Sud
+36,09/02/2026,Retard de livraison,Nord
+37,10/02/2026,Retard de livraison,Nord
+38,11/02/2026,Emballage abîmé,Est
+39,12/02/2026,Emballage abîmé,Est
+40,13/02/2026,Retard de livraison,Nord
+41,14/02/2026,Retard de livraison,Sud
+42,15/02/2026,Erreur de facturation,Sud
+43,16/02/2026,Retard de livraison,Nord
+44,17/02/2026,Emballage abîmé,Ouest
+45,18/02/2026,Erreur de facturation,Ouest
+46,19/02/2026,Retard de livraison,Sud
+47,20/02/2026,Pièce non conforme,Est
+48,21/02/2026,Retard de livraison,Ouest
+49,22/02/2026,Mauvaise référence livrée,Est
+50,23/02/2026,Pièce non conforme,Est
+51,24/02/2026,Pièce non conforme,Ouest
+52,25/02/2026,Retard de livraison,Ouest
+53,26/02/2026,Pièce non conforme,Nord
+54,27/02/2026,Erreur de facturation,Nord
+55,28/02/2026,Erreur de facturation,Est
+56,01/03/2026,Retard de livraison,Sud
+57,02/03/2026,Mauvaise référence livrée,Est
+58,03/03/2026,Erreur de facturation,Est
+59,04/03/2026,Retard de livraison,Sud
+60,05/03/2026,Pièce non conforme,Sud
+61,06/03/2026,Erreur de facturation,Nord
+62,07/03/2026,Pièce non conforme,Ouest
+63,08/03/2026,Retard de livraison,Sud
+64,09/03/2026,Documentation manquante,Est
+65,10/03/2026,Pièce non conforme,Ouest
+66,11/03/2026,Retard de livraison,Ouest
+67,12/03/2026,Emballage abîmé,Est
+68,13/03/2026,Pièce non conforme,Est
+69,14/03/2026,Pièce non conforme,Est
+70,15/03/2026,Pièce non conforme,Sud
+71,16/03/2026,Pièce non conforme,Sud
+72,17/03/2026,Retard de livraison,Nord
+73,18/03/2026,Autre,Est
+74,19/03/2026,Retard de livraison,Nord
+75,20/03/2026,Retard de livraison,Est
+76,21/03/2026,Retard de livraison,Nord
+77,22/03/2026,Pièce non conforme,Nord
+78,23/03/2026,Autre,Ouest
+79,24/03/2026,Retard de livraison,Est
+80,25/03/2026,Retard de livraison,Nord
+81,26/03/2026,Erreur de facturation,Nord
+82,27/03/2026,Mauvaise référence livrée,Ouest
+83,28/03/2026,Retard de livraison,Est
+84,29/03/2026,Erreur de facturation,Nord
+85,30/03/2026,Mauvaise référence livrée,Ouest
+86,31/03/2026,Retard de livraison,Ouest
+87,01/04/2026,Retard de livraison,Est
+88,02/04/2026,Retard de livraison,Est
+89,03/04/2026,Pièce non conforme,Nord
+90,04/04/2026,Emballage abîmé,Est
+91,05/04/2026,Retard de livraison,Nord
+92,06/04/2026,Retard de livraison,Nord
+93,07/04/2026,Retard de livraison,Sud
+94,08/04/2026,Pièce non conforme,Est
+95,09/04/2026,Autre,Sud
+96,10/04/2026,Erreur de facturation,Ouest
+97,11/04/2026,Mauvaise référence livrée,Sud
+98,12/04/2026,Retard de livraison,Nord
+99,13/04/2026,Emballage abîmé,Sud
+100,14/04/2026,Retard de livraison,Nord
+101,15/04/2026,Emballage abîmé,Sud
+102,16/04/2026,Retard de livraison,Sud
+103,17/04/2026,Retard de livraison,Ouest
+104,18/04/2026,Erreur de facturation,Est
+105,19/04/2026,Documentation manquante,Nord
+106,20/04/2026,Retard de livraison,Nord
+107,21/04/2026,Pièce non conforme,Sud
+108,22/04/2026,Retard de livraison,Nord
+109,23/04/2026,Pièce non conforme,Ouest
+110,24/04/2026,Retard de livraison,Sud
+111,25/04/2026,Pièce non conforme,Ouest
+112,26/04/2026,Pièce non conforme,Sud
+113,27/04/2026,Pièce non conforme,Ouest
+114,28/04/2026,Pièce non conforme,Est
+115,29/04/2026,Retard de livraison,Nord
+116,30/04/2026,Retard de livraison,Nord
+117,01/05/2026,Retard de livraison,Nord
+118,02/05/2026,Mauvaise référence livrée,Sud
+119,03/05/2026,Retard de livraison,Nord
+120,04/05/2026,Pièce non conforme,Est
+121,05/05/2026,Retard de livraison,Nord
+122,06/05/2026,Pièce non conforme,Nord
+123,07/05/2026,Retard de livraison,Ouest
+124,08/05/2026,Documentation manquante,Sud
+125,09/05/2026,Retard de livraison,Ouest
+126,10/05/2026,Pièce non conforme,Sud
+127,11/05/2026,Retard de livraison,Sud
+128,12/05/2026,Autre,Ouest
+129,13/05/2026,Mauvaise référence livrée,Ouest
+130,14/05/2026,Pièce non conforme,Ouest
+131,15/05/2026,Pièce non conforme,Nord
+132,16/05/2026,Pièce non conforme,Ouest
+133,17/05/2026,Pièce non conforme,Est
+134,18/05/2026,Emballage abîmé,Sud
+135,19/05/2026,Pièce non conforme,Est
+136,20/05/2026,Emballage abîmé,Est
+137,21/05/2026,Autre,Ouest
+138,22/05/2026,Pièce non conforme,Nord
+139,23/05/2026,Retard de livraison,Ouest
+140,24/05/2026,Pièce non conforme,Ouest
+141,25/05/2026,Autre,Nord
+142,26/05/2026,Erreur de facturation,Sud
+143,27/05/2026,Pièce non conforme,Nord
+144,28/05/2026,Mauvaise référence livrée,Est
+145,29/05/2026,Pièce non conforme,Nord
+146,30/05/2026,Erreur de facturation,Nord
+147,31/05/2026,Documentation manquante,Est
+148,01/06/2026,Erreur de facturation,Ouest
+149,02/06/2026,Documentation manquante,Est
+150,03/06/2026,Mauvaise référence livrée,Est
+151,04/06/2026,Retard de livraison,Ouest
+152,05/06/2026,Pièce non conforme,Ouest
+153,06/06/2026,Retard de livraison,Ouest
+154,07/06/2026,Retard de livraison,Ouest
+155,08/06/2026,Pièce non conforme,Ouest
+156,09/06/2026,Pièce non conforme,Sud
+157,10/06/2026,Retard de livraison,Ouest
+158,11/06/2026,Retard de livraison,Ouest
+159,12/06/2026,Erreur de facturation,Nord
+160,13/06/2026,Emballage abîmé,Nord
+161,14/06/2026,Emballage abîmé,Sud
+162,15/06/2026,Documentation manquante,Ouest
+163,16/06/2026,Pièce non conforme,Nord
+164,17/06/2026,Documentation manquante,Est
+165,18/06/2026,Pièce non conforme,Est
+166,19/06/2026,Retard de livraison,Est
+167,20/06/2026,Pièce non conforme,Nord
+168,21/06/2026,Erreur de facturation,Nord
+169,22/06/2026,Retard de livraison,Est
+170,23/06/2026,Pièce non conforme,Sud
+171,24/06/2026,Erreur de facturation,Sud
+172,25/06/2026,Pièce non conforme,Sud
+173,26/06/2026,Retard de livraison,Ouest
+174,27/06/2026,Pièce non conforme,Nord
+175,28/06/2026,Retard de livraison,Sud
+176,29/06/2026,Retard de livraison,Nord
+177,30/06/2026,Retard de livraison,Nord
+178,01/07/2026,Emballage abîmé,Nord
+179,02/07/2026,Erreur de facturation,Ouest
+180,03/07/2026,Pièce non conforme,Nord
+181,04/07/2026,Retard de livraison,Nord
+182,05/07/2026,Retard de livraison,Nord
+183,06/07/2026,Retard de livraison,Nord
+184,07/07/2026,Documentation manquante,Ouest
+185,08/07/2026,Retard de livraison,Nord
+186,09/07/2026,Emballage abîmé,Nord
+187,10/07/2026,Pièce non conforme,Sud
+188,11/07/2026,Erreur de facturation,Sud
+189,12/07/2026,Retard de livraison,Nord
+190,13/07/2026,Erreur de facturation,Est
+191,14/07/2026,Retard de livraison,Sud
+192,15/07/2026,Emballage abîmé,Sud
+193,16/07/2026,Mauvaise référence livrée,Ouest
+194,17/07/2026,Pièce non conforme,Sud
+195,18/07/2026,Erreur de facturation,Sud
+196,19/07/2026,Retard de livraison,Sud
+197,20/07/2026,Erreur de facturation,Nord
+198,21/07/2026,Retard de livraison,Nord
+199,22/07/2026,Retard de livraison,Est
+200,23/07/2026,Erreur de facturation,Ouest
