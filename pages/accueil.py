@@ -35,18 +35,18 @@ SECTIONS = [
         ("Corrélation et régression", P + "40_analyser/23_correlation_regression.py"),
     ]),
     ("I", "Innover / Améliorer", "Tester des solutions et réduire les risques.", [
-        ("Plans d'expériences", P + "52_plans_experiences/01_introduction.py"),
+        ("Plans d'expériences", P + "65_plans_experiences/01_introduction.py"),
         ("AMDE", P + "50_ameliorer/02_amde.py"),
-    ]),
-    ("X", "Plans d'expériences", "Plans factoriels complets 2ᵏ : construire, analyser, optimiser.", [
-        ("Introduction", P + "52_plans_experiences/01_introduction.py"),
-        ("1. Construire le plan", P + "52_plans_experiences/10_factoriel_construire.py"),
-        ("2. Analyser", P + "52_plans_experiences/11_factoriel_analyser.py"),
-        ("3. Graphiques et optimisation", P + "52_plans_experiences/12_factoriel_graphiques.py"),
-        ("Exemple guidé : laminage", P + "52_plans_experiences/90_exemple_laminage.py"),
     ]),
     ("C", "Contrôler", "Pérenniser les gains par la SPC.", [
         ("Cartes de contrôle", P + "60_controler/01_cartes_de_controle.py"),
+    ]),
+    ("X", "Plans d'expériences", "Plans factoriels complets 2ᵏ : construire, analyser, optimiser.", [
+        ("Introduction", P + "65_plans_experiences/01_introduction.py"),
+        ("1. Construire le plan", P + "65_plans_experiences/10_factoriel_construire.py"),
+        ("2. Analyser", P + "65_plans_experiences/11_factoriel_analyser.py"),
+        ("3. Graphiques et optimisation", P + "65_plans_experiences/12_factoriel_graphiques.py"),
+        ("Exemple guidé : laminage", P + "65_plans_experiences/90_exemple_laminage.py"),
     ]),
 ]
 
