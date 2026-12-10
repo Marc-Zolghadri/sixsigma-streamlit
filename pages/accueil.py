@@ -28,6 +28,7 @@ SECTIONS = [
         ("Gage R&R croisé", P + "30_mesurer/04_gage_rr.py"),
     ]),
     ("A", "Analyser", "Intervalles de confiance et tests d'hypothèse.", [
+        ("Graphiques", P + "40_analyser/20_graphiques.py"),
         ("Intervalles de confiance", P + "40_analyser/01_ic_une_moyenne.py"),
         ("Taille d'échantillon", P + "40_analyser/06_taille_echantillon.py"),
         ("Tests d'hypothèse", P + "40_analyser/11_test_une_moyenne.py"),
