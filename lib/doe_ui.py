@@ -18,7 +18,8 @@ PAGE_ANALYSE = SECTION + "11_factoriel_analyser.py"
 PAGE_GRAPHS = SECTION + "12_factoriel_graphiques.py"
 
 # Modèle du laminage de l'acier (jeu « DOE-Rolling »), en unités codées
-ROLL_T, ROLL_P = doe.Factor("Température", 800, 900, "°C"), doe.Factor("Pression", 1500, 1750, "kN")
+ROLL_T = doe.Factor("Température", 800, 900, "°C", nature=doe.QUANTI)
+ROLL_P = doe.Factor("Pression", 1500, 1750, "kN", nature=doe.QUANTI)
 
 
 def rolling_model(t_coded, p_coded):
@@ -27,8 +28,8 @@ def rolling_model(t_coded, p_coded):
 
 def example_plan(reps: int = 1, center: int = 0, noise: float = 0.15, seed: int = 1) -> dict:
     """Plan 2³ du laminage (DOE-Steel) rempli avec le simulateur."""
-    factors = [ROLL_T, ROLL_P, doe.Factor("Lubrifiant", "A", "B")]
-    d = doe.full_factorial(3, reps=reps, center=center, randomize=True, seed=seed)
+    factors = [ROLL_T, ROLL_P, doe.Factor("Lubrifiant", "A", "B", nature=doe.QUALI)]
+    d = doe.full_factorial(3, reps=reps, center=center, randomize=True, seed=seed, quali=[2])
     t = doe.plan_to_table(d, factors, ["Épaisseur"])
     rng = np.random.default_rng(seed + 100)
     t["Épaisseur"] = np.round(rolling_model(d["x1"], d["x2"]) + rng.normal(0, noise, len(d)), 3)
@@ -72,7 +73,11 @@ def plan_source(key: str):
         resp = st.selectbox("Colonne de la réponse", rcands, index=len(rcands) - 1, key=f"{key}_rcol")
         table = df[fcols + [resp]].copy()
         table[resp] = pd.to_numeric(table[resp], errors="coerce")
-        factors = doe.infer_factors(table, fcols)
+        auto_q = [c for c in fcols if pd.to_numeric(table[c], errors="coerce").isna().any()]
+        qcols = st.multiselect("Facteurs qualitatifs", fcols, default=auto_q, key=f"{key}_qcols",
+                               help="Ajoutez ici un facteur codé par des nombres mais sans ordre (machine 1 / 2, "
+                                    "fournisseur 1 / 2…) : il n'aura ni point central ni valeur intermédiaire.")
+        factors = doe.infer_factors(table, fcols, qcols)
         name = fname
     table = table.copy()
     y = pd.to_numeric(table[resp], errors="coerce")
@@ -81,7 +86,14 @@ def plan_source(key: str):
         st.warning(f"{(~ok).sum()} essai(s) sans réponse sont ignorés.")
     table = table[ok].reset_index(drop=True)
     Xc = doe.table_to_coded(table, factors)
-    center = np.all(np.isclose(Xc, 0), axis=1)
+    num_idx = [i for i, f in enumerate(factors) if f.numeric]
+    # point central : tous les facteurs quantitatifs au centre (les qualitatifs restent à une modalité)
+    center = (np.all(np.isclose(Xc[:, num_idx], 0), axis=1) if num_idx else np.zeros(len(Xc), bool))
+    for i, f in enumerate(factors):
+        if not f.numeric and np.isclose(Xc[:, i], 0).any():
+            st.error(f"Le facteur qualitatif « {f.name} » a plus de deux modalités : un plan 2ᵏ n'en admet que deux "
+                     f"({f.low} et {f.high}).")
+            return None
     bad = ~np.all(np.isin(np.round(Xc, 6), [-1, 0, 1]), axis=1)
     if bad.any():
         st.warning("Certains niveaux ne sont ni bas, ni haut, ni centre : ils sont traités en unités codées continues.")

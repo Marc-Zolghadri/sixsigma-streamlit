@@ -18,20 +18,38 @@ LETTERS = "ABCDEFGHJK"
 
 # ───────────────────────────── Facteurs ─────────────────────────────
 
+QUANTI, QUALI = "Quantitatif", "Qualitatif"
+
+
+def _lev(v) -> str:
+    """Forme normalisée d'une modalité : « 1 », 1 et 1.0 désignent la même modalité."""
+    try:
+        return f"{float(v):g}"
+    except (TypeError, ValueError):
+        return str(v).strip()
+
+
 @dataclass
 class Factor:
     name: str
     low: str | float = -1
     high: str | float = 1
     unit: str = ""
+    nature: str = "auto"        # QUANTI, QUALI ou "auto" (déduit des niveaux)
 
     @property
     def numeric(self) -> bool:
+        if self.nature == QUALI:
+            return False
         try:
             float(self.low), float(self.high)
             return True
         except (TypeError, ValueError):
             return False
+
+    @property
+    def kind(self) -> str:
+        return QUANTI if self.numeric else QUALI
 
     @property
     def center(self) -> float:
@@ -51,7 +69,8 @@ class Factor:
         s = pd.Series(real)
         if self.numeric:
             return ((pd.to_numeric(s, errors="coerce") - self.center) / self.half).to_numpy(float)
-        return np.where(s.astype(str) == str(self.low), -1.0, np.where(s.astype(str) == str(self.high), 1.0, 0.0))
+        lv = s.map(_lev)
+        return np.where(lv == _lev(self.low), -1.0, np.where(lv == _lev(self.high), 1.0, 0.0))
 
     def label(self) -> str:
         return f"{self.name} ({self.unit})" if self.unit else self.name
@@ -60,8 +79,16 @@ class Factor:
 # ───────────────────────────── Construction ─────────────────────────────
 
 def full_factorial(k: int, reps: int = 1, center: int = 0, randomize: bool = True, seed: int = 1,
-                   blocks_by_rep: bool = False) -> pd.DataFrame:
-    """Plan 2^k en ordre standard (Yates : le 1er facteur alterne le plus vite)."""
+                   blocks_by_rep: bool = False, quali: list[int] | None = None) -> pd.DataFrame:
+    """Plan 2^k en ordre standard (Yates : le 1er facteur alterne le plus vite).
+
+    `quali` : indices des facteurs qualitatifs. Les points centraux sont alors placés au centre des facteurs
+    quantitatifs, pour chaque combinaison des modalités des facteurs qualitatifs (comme Minitab) :
+    `center` points par combinaison.
+    """
+    quali = sorted(set(quali or []))
+    if center and len(quali) == k:
+        raise ValueError("Points centraux impossibles : tous les facteurs sont qualitatifs.")
     base = np.array(list(itertools.product([-1, 1], repeat=k)))[:, ::-1]
     rows = []
     std = 0
@@ -69,9 +96,14 @@ def full_factorial(k: int, reps: int = 1, center: int = 0, randomize: bool = Tru
         for row in base:
             std += 1
             rows.append([std, 0, r + 1 if blocks_by_rep else 1, *row])
-    for c in range(center):
-        std += 1
-        rows.append([std, 1, 1, *([0] * k)])
+    combos = list(itertools.product([-1, 1], repeat=len(quali))) if quali else [()]
+    for combo in combos:
+        for c in range(center):
+            std += 1
+            pt = [0] * k
+            for j, v in zip(quali[::-1], combo):
+                pt[j] = v
+            rows.append([std, 1, 1, *pt])
     cols = ["Ordre std", "Point central", "Bloc"] + [f"x{i + 1}" for i in range(k)]
     d = pd.DataFrame(rows, columns=cols)
     order = np.random.default_rng(seed).permutation(len(d)) if randomize else np.arange(len(d))
@@ -350,16 +382,21 @@ def table_to_coded(table: pd.DataFrame, factors: list[Factor]) -> np.ndarray:
     return np.column_stack([f.to_coded(table[f.label()]) for f in factors])
 
 
-def infer_factors(table: pd.DataFrame, cols: list[str]) -> list[Factor]:
-    """Déduit bas/haut de chaque colonne facteur (min / max des valeurs, ou 2 modalités)."""
+def infer_factors(table: pd.DataFrame, cols: list[str], quali_cols: list[str] | None = None) -> list[Factor]:
+    """Déduit bas/haut de chaque colonne facteur (min / max des valeurs, ou 2 modalités).
+
+    Une colonne est qualitative si ses valeurs ne sont pas numériques, ou si elle figure dans `quali_cols`
+    (ex. machine 1 / machine 2).
+    """
+    quali_cols = set(quali_cols or [])
     out = []
     for c in cols:
         s = table[c].dropna()
         num = pd.to_numeric(s, errors="coerce")
-        if num.notna().all():
-            out.append(Factor(c, float(num.min()), float(num.max())))
+        if num.notna().all() and c not in quali_cols:
+            out.append(Factor(c, float(num.min()), float(num.max()), nature=QUANTI))
         else:
-            lev = sorted(s.astype(str).unique())
-            lev = [v for v in lev if v.lower() not in ("centre", "center", "0")]
-            out.append(Factor(c, lev[0], lev[-1] if len(lev) > 1 else lev[0]))
+            lev = sorted(s.map(_lev).unique())
+            lev = [v for v in lev if v.lower() not in ("centre", "center")]
+            out.append(Factor(c, lev[0], lev[-1] if len(lev) > 1 else lev[0], nature=QUALI))
     return out
