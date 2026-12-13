@@ -13,12 +13,15 @@ import re
 
 import streamlit as st
 
+from lib import export
 from lib.ui import setup_page
 
 ROOT = Path(__file__).parent
 PAGES_DIR = ROOT / "pages"
 
 setup_page()
+export.install()   # collecte des résultats affichés, pour le bouton « Résultats de cette page »
+export.start()
 
 
 def _meta(path: Path) -> dict:
@@ -61,4 +64,9 @@ def build_navigation() -> dict:
 
 
 pg = st.navigation(build_navigation(), expanded=False)
-pg.run()
+export_slot = st.sidebar.container()
+try:
+    pg.run()
+finally:
+    # aussi quand la page s'arrête par st.stop() : on propose ce qui a déjà été calculé
+    export.render(export_slot)

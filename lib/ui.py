@@ -3,6 +3,8 @@ from pathlib import Path
 
 import streamlit as st
 
+from lib import export
+
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 # Palette ISAE-Supméca + couleurs d'appoint pour les graphiques
@@ -44,6 +46,7 @@ def setup_page():
 
 
 def header(title: str, subtitle: str = ""):
+    export.set_title(title)
     st.title(title)
     if subtitle:
         st.markdown(f"<div class='ss-sub'>{subtitle}</div>", unsafe_allow_html=True)
@@ -51,6 +54,7 @@ def header(title: str, subtitle: str = ""):
 
 def box(text: str, kind: str = ""):
     """Encadré coloré. kind = '' (orange, résultat), 'ok' (vert), 'info' (ardoise)."""
+    export.add_item("Conclusion", text)
     st.markdown(f"<div class='ss-box {kind}'>{text}</div>", unsafe_allow_html=True)
 
 
