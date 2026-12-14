@@ -50,6 +50,8 @@ def header(title: str, subtitle: str = ""):
     st.title(title)
     if subtitle:
         st.markdown(f"<div class='ss-sub'>{subtitle}</div>", unsafe_allow_html=True)
+    from lib.explications import ouvrir_onglets
+    ouvrir_onglets()   # onglets Outil / Concepts de base / Pour aller plus loin, si la page a un texte
 
 
 def box(text: str, kind: str = ""):

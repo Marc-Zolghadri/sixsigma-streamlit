@@ -65,6 +65,7 @@ def build_navigation() -> dict:
 
 pg = st.navigation(build_navigation(), expanded=False)
 export_slot = st.sidebar.container()
+st.session_state["_page_explications"] = pg.url_path   # lu par header() pour les onglets d'explication
 try:
     pg.run()
 finally:
