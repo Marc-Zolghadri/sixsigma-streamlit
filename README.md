@@ -66,3 +66,12 @@ Hébergé gratuitement sur [Streamlit Community Cloud](https://share.streamlit.i
 - `lib/doe.py`, `lib/doe_ui.py` — plans d'expériences : construction, ajustement (effets, ANOVA, Lenth, courbure), graphiques
 
 Usage pédagogique : vérifier les conditions d'application des méthodes avant toute décision sur un procédé réel.
+
+## Licence
+
+© 2026 Marc Zolghadri · ISAE-Supméca. Voir le fichier [LICENSE](LICENSE).
+
+- **Code source** (Python, mise en page, organisation du site) : tous droits réservés. Aucune réutilisation sans autorisation écrite.
+- **Contenus pédagogiques** créés par l'auteur (textes explicatifs, exemples, jeux de données CENTAURE, EX et MSPR) : [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr).
+- **Éléments de tiers** (logo ISAE-Supméca, jeux de données et exemples tirés d'ouvrages publiés, bibliothèques logicielles) : soumis aux droits de leurs titulaires.
+
