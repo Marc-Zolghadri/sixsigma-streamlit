@@ -15,13 +15,13 @@ header("Cartes de contrôle", "Surveiller la stabilité d'un procédé : cartes 
        "limites d'essai, points exclus et limites figées pour la surveillance.")
 
 CHARTS = {
-    "I-MR (valeurs individuelles)": ("SPC - I-MR Chart.XLS", None),
-    "X̄-R (moyennes et étendues)": ("SPC-XBAR-R.XLS", "All data in one column"),
-    "X̄-S (moyennes et écarts-types)": ("SPC-XBAR-R.XLS", "All data in one column"),
-    "p (proportion de défectueux)": ("SPC - P Chart.XLS", None),
-    "np (nombre de défectueux)": ("Attribute Data.XLS", None),
-    "u (défauts par unité)": ("SPC - U Chart.XLS", None),
-    "c (nombre de défauts)": ("Count Data.XLS", "Defects Data - Raw data"),
+    "I-MR (valeurs individuelles)": ("ISAE-Supmeca-MZ-SPC - I-MR Chart", None),
+    "X̄-R (moyennes et étendues)": ("ISAE-Supmeca-MZ-SPC-XBAR-R", "Toutes les donnees en une colonne"),
+    "X̄-S (moyennes et écarts-types)": ("ISAE-Supmeca-MZ-SPC-XBAR-R", "Toutes les donnees en une colonne"),
+    "p (proportion de défectueux)": ("ISAE-Supmeca-MZ-SPC - P Chart", None),
+    "np (nombre de défectueux)": ("ISAE-Supmeca-MZ-Attribute Data", "Donnees resumees"),
+    "u (défauts par unité)": ("ISAE-Supmeca-MZ-SPC - U Chart", None),
+    "c (nombre de défauts)": ("ISAE-Supmeca-MZ-Count Data", "Factures - donnees brutes"),
 }
 RULE_SETS = {
     "Nelson / Minitab (site)": dict(which=[1, 2, 3, 4], run=9, trend=6),
@@ -48,7 +48,7 @@ with left:
     # ── Lecture des données ──────────────────────────────────────────
     try:
         if kind.startswith("I-MR"):
-            x = as_numeric(df, pick("Mesure", "Bag Weight (kgs)", nums, "cc_x")).to_numpy()
+            x = as_numeric(df, pick("Mesure", "Masse du sac (kg)", nums, "cc_x")).to_numpy()
             npts = len(x)
         elif kind.startswith("X̄"):
             lay = st.radio("Disposition", [LAY_LONG, LAY_K, LAY_WIDE], key="cc_lay")
@@ -61,9 +61,9 @@ with left:
                 M = df[mcols].apply(pd.to_numeric, errors="coerce").to_numpy(float)
                 groups = [r[~np.isnan(r)] for r in M if (~np.isnan(r)).sum() > 0]
             else:
-                v = pick("Mesure", "Time to trade", nums, "cc_v")
+                v = pick("Mesure", "Délai de traitement (min)", nums, "cc_v")
                 if lay == LAY_LONG:
-                    g = pick("Sous-groupe", "Sub-Group", [c for c in cols if c != v], "cc_g")
+                    g = pick("Sous-groupe", "Sous-groupe", [c for c in cols if c != v], "cc_g")
                     if g is None or v is None:
                         st.warning("Il faut une colonne de mesures et une colonne d'identifiant de sous-groupe.")
                         st.stop()
@@ -80,17 +80,17 @@ with left:
                            "limites propres à chaque sous-groupe.")
         elif kind.startswith("p") or kind.startswith("np"):
             if kind.startswith("np"):
-                st.caption("Exemple : feuille « Summarised data » → Defectives et Sample Size.")
-            d_ = pick("Nombre de défectueux", "Number without spare tyres" if kind.startswith("p") else "Defectives", nums, "cc_d")
-            n_ = pick("Taille d'échantillon", "Number of drivers questioned" if kind.startswith("p") else "Sample Size",
+                st.caption("Exemple : feuille « Donnees resumees » → Défectueux et Taille de l'échantillon.")
+            d_ = pick("Nombre de défectueux", "Conducteurs sans roue de secours" if kind.startswith("p") else "Défectueux", nums, "cc_d")
+            n_ = pick("Taille d'échantillon", "Conducteurs interrogés" if kind.startswith("p") else "Taille de l'échantillon",
                       nums, "cc_n")
             t = pd.DataFrame({"d": pd.to_numeric(df[d_], errors="coerce"), "n": pd.to_numeric(df[n_], errors="coerce")}).dropna()
             npts = len(t)
         else:
-            c_ = pick("Nombre de défauts", "Number of applications" if kind.startswith("u") else "No. of defects on invoice",
+            c_ = pick("Nombre de défauts", "Nombre de candidatures" if kind.startswith("u") else "Nombre de défauts sur la facture",
                       nums, "cc_c")
             if kind.startswith("u"):
-                u_ = pick("Nombre d'unités inspectées", "Number of posts advertised", nums, "cc_u")
+                u_ = pick("Nombre d'unités inspectées", "Nombre de postes publiés", nums, "cc_u")
                 t = pd.DataFrame({"c": pd.to_numeric(df[c_], errors="coerce"), "u": pd.to_numeric(df[u_], errors="coerce")}).dropna()
             else:
                 t = pd.DataFrame({"c": pd.to_numeric(df[c_], errors="coerce")}).dropna()

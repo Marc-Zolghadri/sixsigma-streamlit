@@ -12,7 +12,7 @@ from lib.plots import layout
 from lib.ui import header, box, link, ARDOISE, ORANGE
 
 header("Exemple guidé : laminage de l'acier",
-       "Un procédé simulé (jeux DOE-Rolling et DOE-Steel du cours) pour s'entraîner à toute la démarche.")
+       "Un procédé simulé (jeux ISAE-Supmeca-MZ-DOE-Rolling et ISAE-Supmeca-MZ-DOE-Steel du cours) pour s'entraîner à toute la démarche.")
 
 st.markdown("""
 **Contexte.** On cherche à maîtriser l'**épaisseur** d'une tôle laminée. Trois facteurs sont étudiés :
@@ -66,12 +66,12 @@ with t2:
 **À vous de jouer**
 1. Analysez le plan : quels termes sont significatifs ? Le lubrifiant a-t-il un effet ?
 2. Simplifiez le modèle (retirez les termes non significatifs) et notez l'équation en unités réelles.
-3. Comparez-la au modèle du procédé donné dans le fichier DOE-Rolling du cours.
+3. Comparez-la au modèle du procédé donné dans le fichier ISAE-Supmeca-MZ-DOE-Rolling du cours.
 4. Quel réglage minimise l'épaisseur ? Vérifiez-le au simulateur.
 """)
     with st.expander("Solution", icon=":material/lightbulb:"):
         st.markdown("""
-Le procédé simulé suit, en unités codées : **Épaisseur = 22,78 − 0,739·T − 0,69·P − 0,215·T·P** (+ bruit).
-- Effets attendus : T ≈ −1,48 ; P ≈ −1,38 ; T×P ≈ −0,43 ; le **lubrifiant n'a aucun effet**.
-- Épaisseur minimale vers T = 900 °C et P = 1 750 kN (≈ 21,1).
+Le procédé simulé suit, en unités codées : **Épaisseur = 22,60 − 0,78·T − 0,64·P − 0,24·T·P** (+ bruit).
+- Effets attendus : T ≈ −1,56 ; P ≈ −1,28 ; T×P ≈ −0,48 ; le **lubrifiant n'a aucun effet**.
+- Épaisseur minimale vers T = 900 °C et P = 1 750 kN (≈ 20,9).
 """)

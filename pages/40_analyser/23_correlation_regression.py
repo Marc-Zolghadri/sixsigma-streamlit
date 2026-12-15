@@ -15,7 +15,7 @@ header("Corrélation et régression linéaire simple",
 
 left, right = st.columns([1, 1.6], gap="large")
 with left:
-    df, _ = table_input("reg", "Correlation.XLS")
+    df, _ = table_input("reg", "ISAE-Supmeca-MZ-Correlation")
     if df is None:
         st.stop()
     cols = numeric_columns(df)

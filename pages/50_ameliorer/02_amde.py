@@ -51,10 +51,10 @@ with c2:
 st.download_button("Télécharger l'AMDE (CSV)", d.to_csv(index=False).encode("utf-8"), "amde.csv",
                    icon=":material/download:")
 
-with st.expander("Grilles de cotation du cours (en anglais)", icon=":material/menu_book:"):
+with st.expander("Grilles de cotation du cours", icon=":material/menu_book:"):
     try:
-        sheets = read_sheets("FMEA Template & Ratings.xls")
-        names = [s for s in sheets if s != "FMEA"]
+        sheets = read_sheets("ISAE-Supmeca-MZ-FMEA Template & Ratings")
+        names = [s for s in sheets if s != "AMDE"]
         sh = st.selectbox("Grille", names, key="amde_grille")
         st.dataframe(sheets[sh], hide_index=True, width="stretch")
     except Exception:  # noqa: BLE001

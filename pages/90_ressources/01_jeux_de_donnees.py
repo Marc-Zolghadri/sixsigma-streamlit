@@ -13,7 +13,7 @@ header("Jeux de données du cours", "Consulter et télécharger les fichiers d'e
 files = list_datasets()
 c1, c2 = st.columns([1, 2.5], gap="large")
 with c1:
-    q = st.text_input("Rechercher", "", key="ds_q", placeholder="ex. : capability, SPC, ANOVA…")
+    q = st.text_input("Rechercher", "", key="ds_q", placeholder="ex. : capability, SPC, EX3…")
     shown = [f for f in files if q.lower() in f.lower()] or files
     f = st.radio(f"{len(shown)} fichier(s)", shown, key="ds_file")
 with c2:
