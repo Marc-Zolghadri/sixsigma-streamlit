@@ -14,7 +14,7 @@ header("Test de normalité", "Vérifier si des données peuvent être considér�
 
 left, right = st.columns([1, 1.6], gap="large")
 with left:
-    x = series_input("norm", "Données", "Capability-Queue Times.XLS")
+    x = series_input("norm", "Données", "ISAE-Supmeca-MZ-Capability-Queue Times")
     alpha = alpha_input("norm_alpha")
 if x is None or len(x) < 3:
     st.info("Au moins 3 valeurs sont nécessaires.")

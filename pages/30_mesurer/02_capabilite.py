@@ -18,7 +18,7 @@ with left:
     how = st.segmented_control("Saisie", ["Données", "Paramètres"], default="Données", key="cap_how") or "Données"
     x = None
     if how == "Données":
-        df, _ = table_input("cap", "Capability-RepairTimes.XLS", "Data stacked in one column")
+        df, _ = table_input("cap", "ISAE-Supmeca-MZ-Capability-RepairTimes", "Donnees en une colonne")
         if df is None:
             st.stop()
         nums = numeric_columns(df)

@@ -24,21 +24,21 @@ header("Étude Gage R&R croisée",
 
 left, right = st.columns([1, 1.7], gap="large")
 with left:
-    df, _ = table_input("grr", "GR&R-Crossed.XLS")
+    df, _ = table_input("grr", "ISAE-Supmeca-MZ-GR&R-Crossed")
     if df is None:
         st.stop()
     cols = list(df.columns)
 
     def _ix(name, fallback):
         return cols.index(name) if name in cols else fallback
-    part = st.selectbox("Colonne pièce", cols, index=_ix("Part Number", 0), key="grr_part")
-    op = st.selectbox("Colonne opérateur", cols, index=_ix("Appraiser", min(1, len(cols) - 1)), key="grr_op")
+    part = st.selectbox("Colonne pièce", cols, index=_ix("Pièce", 0), key="grr_part")
+    op = st.selectbox("Colonne opérateur", cols, index=_ix("Opérateur", min(1, len(cols) - 1)), key="grr_op")
     nums = numeric_columns(df)
-    meas = st.selectbox("Colonne mesure", nums, index=nums.index("Measurement") if "Measurement" in nums else 0,
+    meas = st.selectbox("Colonne mesure", nums, index=nums.index("Mesure (mm)") if "Mesure (mm)" in nums else 0,
                         key="grr_meas")
     tol_default = 0.0
-    if "Tolerance" in cols:
-        tv = pd.to_numeric(df["Tolerance"], errors="coerce").dropna()
+    if "Tolérance (mm)" in cols:
+        tv = pd.to_numeric(df["Tolérance (mm)"], errors="coerce").dropna()
         tol_default = float(tv.iloc[0]) if len(tv) else 0.0
     tol = st.number_input("Tolérance (LSS − LSI), facultatif", 0.0, value=tol_default, format="%.6g", key="grr_tol")
     meth = st.radio("Méthode de calcul", ["ANOVA (Minitab)", "Moyennes et étendues (AIAG)"], key="grr_meth",

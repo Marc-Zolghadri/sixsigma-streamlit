@@ -32,7 +32,7 @@ def calculer(valeurs: tuple, lois: tuple):
 # ---------------------------------------------------------------- Données et lois
 left, right = st.columns([1, 1.3], gap="large")
 with left:
-    s = series_input("dist", default_file="Capability-Queue Times", default_text="")
+    s = series_input("dist", default_file="ISAE-Supmeca-MZ-Capability-Queue Times", default_text="")
 with right:
     lois = st.multiselect("Lois à ajuster", list(LOIS), default=list(LOIS), key="dist_lois")
     st.caption("Exponentielle, gamma, log-normale et Weibull demandent des valeurs strictement positives "

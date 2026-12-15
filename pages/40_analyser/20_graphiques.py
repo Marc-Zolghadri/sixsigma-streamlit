@@ -66,7 +66,7 @@ with st.container(border=True):
             df = st.data_editor(df, num_rows="dynamic", width="stretch", height=230, key="gr_edit")
             st.caption(f"{len(df)} lignes, {len(df.columns)} colonnes. Vous pouvez corriger ou ajouter des lignes ici.")
     else:
-        df, _ = _table_from_mode("gr", src, "Correlation.XLS", None)
+        df, _ = _table_from_mode("gr", src, "ISAE-Supmeca-MZ-Correlation", None)
 
 if df is None or df.empty:
     st.stop()

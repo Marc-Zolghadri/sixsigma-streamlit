@@ -14,8 +14,8 @@ header("ANOVA à un facteur", "Comparer les moyennes de trois groupes ou plus (e
 
 left, right = st.columns([1, 1.6], gap="large")
 with left:
-    g = groups_input("anova", "ANOVA-Sales.XLS", "Data Stacked", min_groups=2, max_groups=None,
-                     defaults=("Sales (GBP)", "Subscripts"), stacked=True)
+    g = groups_input("anova", "ISAE-Supmeca-MZ-ANOVA-Sales", "Donnees empilees", min_groups=2, max_groups=None,
+                     defaults=("Ventes (k€)", "Centre"), stacked=True)
     alpha = alpha_input("anova_alpha")
     welch = st.checkbox("Variances inégales : ANOVA de Welch", key="anova_welch")
 if g is None:
