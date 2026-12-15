@@ -24,7 +24,9 @@ enseignements de l'auteur, ne confère aucun droit sur le code.
 
 Sont concernés : les textes explicatifs (dossier explications/ et textes
 affichés dans les pages), les exemples, les énoncés et les jeux de données
-créés par l'auteur (notamment CENTAURE, EX1 à EX5 et MSPR).
+créés par l'auteur : tous les jeux du dossier data/ (préfixes
+ISAE-Supmeca-MZ-, CENTAURE, EX1 à EX5 et MSPR), ainsi que le modèle simulé
+du laminage.
 
 Ces contenus sont mis à disposition selon les termes de la licence Creative
 Commons Attribution — Pas d'utilisation commerciale — Pas de modification
@@ -42,9 +44,9 @@ Vous pouvez les partager tels quels, à condition :
 Les éléments empruntés à d'autres œuvres restent soumis aux droits de leurs
 titulaires et ne sont couverts ni par la section 1 ni par la section 2 :
   - le logo et les marques d'ISAE-Supméca ;
-  - les jeux de données et exemples repris d'ouvrages publiés (notamment les
-    jeux de données en anglais du dossier data/ et l'exemple de filtration
-    de D. C. Montgomery) ;
+  - les exemples repris d'ouvrages publiés et cités comme tels (notamment
+    l'exemple de filtration de D. C. Montgomery, utilisé pour vérifier les
+    calculs) ;
   - les bibliothèques logicielles utilisées (Streamlit, NumPy, SciPy, pandas,
     statsmodels, Plotly…), chacune sous sa propre licence.
 
