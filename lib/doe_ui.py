@@ -107,7 +107,7 @@ def plan_source(key: str):
 
 # ───────────────────────────── Graphiques ─────────────────────────────
 
-def pareto_effects(fit: doe.Fit, alpha: float):
+def pareto_effects(fit: doe.Fit, alpha: float, labels: list[str] | None = None):
     if fit.df_resid > 0:
         z = np.abs(fit.t[1:])
         crit = stats.t.ppf(1 - alpha / 2, fit.df_resid)
@@ -116,7 +116,7 @@ def pareto_effects(fit: doe.Fit, alpha: float):
         z = np.abs(fit.lenth["t"])
         crit = stats.t.ppf(1 - alpha / 2, fit.lenth["df"])
         ttl = f"Pareto des effets standardisés (méthode de Lenth) — seuil = {crit:.2f}"
-    lab = fit.term_labels
+    lab = labels or fit.term_labels
     o = np.argsort(z)
     fig = go.Figure(go.Bar(x=z[o], y=[lab[i] for i in o], orientation="h",
                            marker_color=[ORANGE if z[i] > crit else GRIS for i in o],
@@ -125,9 +125,9 @@ def pareto_effects(fit: doe.Fit, alpha: float):
     return layout(fig, ttl, "|effet standardisé|", "", height=140 + 26 * len(lab), legend=False), crit
 
 
-def normal_effects(fit: doe.Fit, alpha: float, half: bool = False):
+def normal_effects(fit: doe.Fit, alpha: float, half: bool = False, labels: list[str] | None = None):
     e = fit.effects
-    lab = fit.term_labels
+    lab = labels or fit.term_labels
     if fit.df_resid > 0:
         sig = fit.p[1:] <= alpha
     else:
