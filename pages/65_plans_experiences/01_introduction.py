@@ -110,4 +110,18 @@ with t4:
         st.caption("Effets principaux, interactions, cube, surface de réponse, profileur et réglage optimal.")
         link(PAGE_GRAPHS, "Ouvrir", ":material/tune:")
     link(SECTION + "90_exemple_laminage.py", "Exemple guidé : laminage de l'acier", ":material/factory:")
-    st.caption("À venir dans cette section : plans fractionnaires, plans de criblage, surfaces de réponse.")
+    st.markdown("**Au-delà du plan complet**")
+    c = st.columns(3)
+    with c[0].container(border=True):
+        st.markdown("**Factoriel fractionnaire 2ᵏ⁻ᵖ**")
+        st.caption("Criblage de nombreux facteurs : générateurs, relation de définition, résolution, alias, analyse des contrastes.")
+        link(SECTION + "20_fractionnaire.py", "Ouvrir", ":material/filter_alt:")
+    with c[1].container(border=True):
+        st.markdown("**Tables de Taguchi**")
+        st.caption("L4, L8, L9, L16 : affectation des colonnes, interactions, effets moyens, rapport S/N, ANOVA avec regroupement.")
+        link(SECTION + "30_taguchi.py", "Ouvrir", ":material/view_module:")
+    with c[2].container(border=True):
+        st.markdown("**Surfaces de réponse**")
+        st.caption("Composite centré, Box-Behnken, modèle du second degré, isoréponses, point stationnaire, optimisation.")
+        link(SECTION + "40_surface_construire.py", "Construire", ":material/blur_on:")
+        link(SECTION + "41_surface_analyser.py", "Analyser et optimiser", ":material/landscape:")
