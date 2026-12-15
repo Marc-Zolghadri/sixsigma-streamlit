@@ -17,6 +17,9 @@ BLEU = "#2F6DB5"      # 2e série (lisible à côté de l'orange)
 VERT = "#2E8B57"
 ROUGE = "#C0392B"
 
+AUTEUR = "Marc Zolghadri"
+CONTACT = "Marc.Zolghadri@isae-supmeca.fr"
+
 _CSS = f"""
 <style>
 h1, h2, h3 {{ color: {ARDOISE}; }}
@@ -34,6 +37,21 @@ h1 {{ border-bottom: 3px solid {ORANGE}; padding-bottom: .3rem; }}
 .ss-letter {{ display:inline-block; background:{ORANGE}; color:white; font-weight:700;
              border-radius:.3rem; padding:0 .45rem; margin-right:.4rem; }}
 footer {{ visibility: hidden; }}
+/* Bandeau auteur placé sous le logo, au-dessus du menu : on « aplatit » le conteneur
+   du contenu de la barre latérale pour pouvoir réordonner ses éléments. */
+[data-testid="stSidebarContent"] {{ display: flex; flex-direction: column; }}
+[data-testid="stSidebarHeader"] {{ order: 0; }}
+[data-testid="stSidebarNav"] {{ order: 2; }}
+[data-testid="stSidebarUserContent"],
+[data-testid="stSidebarUserContent"] > div,
+[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] {{ display: contents; }}
+[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] > * {{ order: 3; }}
+[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] > *:has(.st-key-ss_auteur) {{ order: 1; margin-bottom: .5rem; }}
+.ss-auteur {{ margin: -.4rem 0 1rem 0; padding: .5rem .7rem; border-left: 4px solid {ORANGE};
+             background: #F6F6F8; border-radius: .3rem; font-size: .85rem; line-height: 1.4; }}
+.ss-auteur b {{ color: {ARDOISE}; font-size: .95rem; }}
+.ss-auteur a {{ color: {ORANGE_FONCE}; text-decoration: none; font-size: .8rem; white-space: nowrap; }}
+.ss-auteur a:hover {{ text-decoration: underline; }}
 </style>
 """
 
@@ -43,6 +61,14 @@ def setup_page():
                        layout="wide", initial_sidebar_state="expanded")
     st.logo(str(ASSETS / "logo_isae_supmeca.svg"), size="large")
     st.markdown(_CSS, unsafe_allow_html=True)
+    auteur()
+
+
+def auteur():
+    """Nom de l'auteur et adresse de contact, sous le logo (au-dessus du menu)."""
+    with st.sidebar.container(key="ss_auteur"):
+        st.markdown(f"<div class='ss-auteur'><b>{AUTEUR}</b><br>Pour toute demande, contacter :<br>"
+                    f"<a href='mailto:{CONTACT}'>{CONTACT}</a></div>", unsafe_allow_html=True)
 
 
 def header(title: str, subtitle: str = ""):
