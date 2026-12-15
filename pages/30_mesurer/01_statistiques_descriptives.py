@@ -12,7 +12,7 @@ from lib.ui import header, fmt, ARDOISE, ORANGE, BLEU, VERT, GRIS
 
 header("Statistiques descriptives", "Résumer et représenter une ou plusieurs variables, éventuellement par groupe.")
 
-df, _ = table_input("desc", "Courier Process.XLS")
+df, _ = table_input("desc", "ISAE-Supmeca-MZ-Courier Process")
 if df is None:
     st.stop()
 nums = numeric_columns(df)

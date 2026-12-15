@@ -17,17 +17,17 @@ PAGE_BUILD = SECTION + "10_factoriel_construire.py"
 PAGE_ANALYSE = SECTION + "11_factoriel_analyser.py"
 PAGE_GRAPHS = SECTION + "12_factoriel_graphiques.py"
 
-# Modèle du laminage de l'acier (jeu « DOE-Rolling »), en unités codées
+# Modèle du laminage de l'acier (jeu « ISAE-Supmeca-MZ-DOE-Rolling »), en unités codées
 ROLL_T = doe.Factor("Température", 800, 900, "°C", nature=doe.QUANTI)
 ROLL_P = doe.Factor("Pression", 1500, 1750, "kN", nature=doe.QUANTI)
 
 
 def rolling_model(t_coded, p_coded):
-    return 22.78 - 0.739 * t_coded - 0.69 * p_coded - 0.215 * t_coded * p_coded
+    return 22.60 - 0.78 * t_coded - 0.64 * p_coded - 0.24 * t_coded * p_coded
 
 
 def example_plan(reps: int = 1, center: int = 0, noise: float = 0.15, seed: int = 1) -> dict:
-    """Plan 2³ du laminage (DOE-Steel) rempli avec le simulateur."""
+    """Plan 2³ du laminage (ISAE-Supmeca-MZ-DOE-Steel) rempli avec le simulateur."""
     factors = [ROLL_T, ROLL_P, doe.Factor("Lubrifiant", "A", "B", nature=doe.QUALI)]
     d = doe.full_factorial(3, reps=reps, center=center, randomize=True, seed=seed, quali=[2])
     t = doe.plan_to_table(d, factors, ["Épaisseur"])
@@ -58,12 +58,13 @@ def plan_source(key: str):
         plan = example_plan(int(reps), 0, float(noise))
         table, factors, resp, name = plan["table"], plan["factors"], "Épaisseur", plan["name"]
     else:
-        df, fname = table_input(f"{key}_tbl", "DOE-Steel.XLS")
+        df, fname = table_input(f"{key}_tbl", "ISAE-Supmeca-MZ-DOE-Steel")
         if df is None:
             return None
         cols = list(df.columns)
         guess = [c for c in cols if c.lower() not in ("stdorder", "runorder", "centerpt", "blocks", "ordre std",
-                                                       "ordre essai", "point central", "bloc", "results")]
+                                                       "ordre essai", "point central", "bloc", "results",
+                                                       "résultat")]
         fcols = st.multiselect("Colonnes des facteurs", cols, default=guess[:-1] if len(guess) > 1 else guess,
                                key=f"{key}_fcols")
         rcands = [c for c in numeric_columns(df, 2) if c not in fcols]

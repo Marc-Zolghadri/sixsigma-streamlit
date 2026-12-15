@@ -13,18 +13,18 @@ header("Diagramme de Pareto", "Identifier les quelques causes qui expliquent l'e
 
 left, right = st.columns([1, 1.7], gap="large")
 with left:
-    df, _ = table_input("par", "Pareto-Postage.XLS", "Reason code data for postage delays")
+    df, _ = table_input("par", "ISAE-Supmeca-MZ-Pareto-Postage", "Motifs des retards de courrier")
     if df is None:
         st.stop()
     fmt_ = st.radio("Format", ["Données brutes (une ligne par défaut)", "Données résumées (catégorie + effectif)"],
                     key="par_fmt")
     cols = list(df.columns)
     if fmt_.startswith("Données brutes"):
-        dflt = "Reason for postage delay" if "Reason for postage delay" in cols else cols[0]
+        dflt = "Motif du retard" if "Motif du retard" in cols else cols[0]
         cat = st.selectbox("Colonne des catégories", cols, index=cols.index(dflt), key="par_cat")
         by_opts = ["(aucune)"] + [c for c in cols if c != cat]
         by = st.selectbox("Stratifier par (facultatif)", by_opts,
-                          index=by_opts.index("Location") if "Location" in by_opts else 0, key="par_by")
+                          index=by_opts.index("Zone") if "Zone" in by_opts else 0, key="par_by")
         sub = df[[cat] + ([by] if by != "(aucune)" else [])].dropna()
         sub[cat] = sub[cat].astype(str).str.strip()
         counts = sub[cat].value_counts()

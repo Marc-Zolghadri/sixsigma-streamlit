@@ -121,7 +121,7 @@ def render_one_mean(mode: str):
            "Comparer la moyenne μ d'une population à une valeur de référence μ₀.")
     left, right = st.columns([1, 1.5], gap="large")
     with left:
-        n, m, s, x = mean_source(f"m1{mode}", "", "Capability-RepairTimes.XLS", default_text="")
+        n, m, s, x = mean_source(f"m1{mode}", "", "ISAE-Supmeca-MZ-Capability-RepairTimes", default_text="")
         known = st.checkbox("σ de la population connu (méthode z)", key=f"m1{mode}_known")
         sigma = st.number_input("σ connu", value=float(s) if s == s else 1.0, min_value=1e-12, format="%.6g",
                                 key=f"m1{mode}_sig") if known else None
@@ -186,7 +186,7 @@ def prop_source(key, label="", dflt=(8, 100), default_col="Result"):
         n = c[0].number_input("Taille n", 1, 10**8, dflt[1], key=f"{key}_n")
         x = c[1].number_input("Nombre de « succès » x", 0, int(n), min(dflt[0], int(n)), key=f"{key}_x")
         return int(x), int(n)
-    df, _ = table_input(key, "Attribute Data.XLS")
+    df, _ = table_input(key, "ISAE-Supmeca-MZ-Attribute Data", "Donnees empilees")
     if df is None:
         st.stop()
     cols = list(df.columns)
@@ -294,7 +294,7 @@ def render_two_means(mode: str):
                 s2 = c[2].number_input("s₂", value=2.5, min_value=1e-12, format="%.6g", key=f"m2{mode}_s2")
         else:
             if paired:
-                g = groups_input(f"m2{mode}p", "Paired t-test-Training.XLS", defaults=("Before", "After"))
+                g = groups_input(f"m2{mode}p", "ISAE-Supmeca-MZ-Paired t-test-Training", defaults=("Avant", "Après"))
                 if g is None:
                     st.stop()
                 (a1, x1), (a2, x2) = list(g.items())
@@ -305,7 +305,7 @@ def render_two_means(mode: str):
                 n, md, sd = inf.summarize(dlt)
                 st.caption(f"Différences d = {a1} − {a2} : n = {n}, moyenne = {fmt(md)}, s = {fmt(sd)}")
             else:
-                g = groups_input(f"m2{mode}i", "Two-Sample-T-Shipping.XLS", defaults=("New", "Old"))
+                g = groups_input(f"m2{mode}i", "ISAE-Supmeca-MZ-Two-Sample-T-Shipping", "Donnees en colonnes", defaults=("Nouveau", "Ancien"))
                 if g is None:
                     st.stop()
                 (a1, x1), (a2, x2) = list(g.items())
@@ -459,7 +459,7 @@ def render_two_vars(mode: str):
             n2 = c[0].number_input("n₂", 2, 10**7, 25, key=f"v2{mode}_n2")
             s2 = c[1].number_input("s₂", value=1.5, min_value=1e-12, format="%.6g", key=f"v2{mode}_s2")
         else:
-            g = groups_input(f"v2{mode}g", "Test for Equal Variances.XLS", defaults=("Response Time", "Help Desk"), stacked=True)
+            g = groups_input(f"v2{mode}g", "ISAE-Supmeca-MZ-Test for Equal Variances", defaults=("Temps de réponse (min)", "Centre d'assistance"), stacked=True)
             if g is None:
                 st.stop()
             (a1, x1), (a2, x2) = list(g.items())
