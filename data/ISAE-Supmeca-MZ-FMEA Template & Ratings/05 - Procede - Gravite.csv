@@ -1,0 +1,11 @@
+Note,Gravité de l'effet,Critère
+10,"Dangereux, sans signe avant-coureur","Danger pour l'opérateur ou non-conformité réglementaire, sans alerte."
+9,"Dangereux, avec signe avant-coureur","Danger pour l'opérateur ou non-conformité réglementaire, avec alerte."
+8,Très grave,Toute la production est rebutée ou l'arrêt de ligne dépasse une équipe.
+7,Grave,Une partie de la production est rebutée ; tri nécessaire.
+6,Modéré,Une partie de la production est retouchée hors ligne.
+5,Faible,Toute la production est retouchée sur la ligne.
+4,Très faible,"Retouche ou tri d'une petite partie, sans arrêt de ligne."
+3,Mineur,Retouche sur poste d'une petite partie.
+2,Très mineur,Gêne légère pour l'opération suivante.
+1,Aucun,Pas d'effet perceptible.

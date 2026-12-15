@@ -1,0 +1,11 @@
+Note,Détection,Critère
+10,Impossible,Aucun moyen de contrôle connu.
+9,Très improbable,Contrôle aléatoire ou indirect seulement.
+8,Improbable,Contrôle visuel seul.
+7,Très faible,Double contrôle visuel.
+6,Faible,"Contrôle par jauge ou cartes de contrôle, après l'opération."
+5,Moyenne,Contrôle par mesure après la sortie du poste.
+4,Assez élevée,"Contrôle à 100 % en sortie de poste, avec instruments."
+3,Élevée,"Contrôle automatique au poste, avec alarme."
+2,Très élevée,Contrôle automatique qui bloque la pièce défectueuse au poste.
+1,Certaine,"Erreur rendue impossible par le procédé (détrompeur, poka-yoke)."

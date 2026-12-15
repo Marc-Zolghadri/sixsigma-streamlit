@@ -1,0 +1,11 @@
+Note,Détection,Critère
+10,Impossible,Aucun contrôle de conception ne peut détecter la cause ou le mode de défaillance.
+9,Très improbable,Le contrôle de conception a une chance infime de détecter le problème.
+8,Improbable,Le contrôle de conception a très peu de chances de détecter le problème.
+7,Très faible,Détection possible seulement par des essais tardifs et peu ciblés.
+6,Faible,Détection possible par des essais de validation peu ciblés.
+5,Moyenne,Détection possible par des essais de validation ciblés.
+4,Assez élevée,Détection probable par des essais ciblés avant la validation.
+3,Élevée,Détection probable par la simulation ou les calculs de conception.
+2,Très élevée,Détection presque certaine par des essais précoces.
+1,Certaine,"Le problème est évité par la conception (détrompage, règles éprouvées)."

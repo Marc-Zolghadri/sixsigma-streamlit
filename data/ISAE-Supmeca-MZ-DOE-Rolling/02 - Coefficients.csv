@@ -1,0 +1,5 @@
+Terme,Coefficient en unités codées (−1 à +1),"Coefficient en unités réelles (°C, kN)"
+Constante,22.6,-8.86
+Température (T),-0.78,0.0468
+Pression (P),-0.64,0.02752
+Interaction T × P,-0.24,-3.84e-05

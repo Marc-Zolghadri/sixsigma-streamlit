@@ -1,0 +1,9 @@
+Élément,Description
+Procédé,Laminage d'une tôle d'acier (procédé simulé du cours ISAE-Supméca)
+Réponse,Épaisseur de la tôle (mm)
+Facteurs influents,"Température T et pression des rouleaux P, avec une interaction T × P"
+Domaine,T de 800 à 900 °C ; P de 1 500 à 1 750 kN
+Codage,T codée = (T − 850) / 50 ; P codée = (P − 1 625) / 125
+Modèle (unités codées),"Épaisseur = 22,60 − 0,78·T − 0,64·P − 0,24·T·P"
+Bruit de mesure,"écart-type de répétabilité d'environ 0,15 mm"
+Lubrifiant,"sans effet sur l'épaisseur (facteur inerte, à détecter)"

@@ -1,0 +1,11 @@
+Note,Probabilité de défaillance,Taux de défaillance indicatif,Cpk indicatif
+10,Très élevée : défaillance presque inévitable,1 sur 2 ou plus,"< 0,33"
+9,Très élevée,1 sur 3,"≥ 0,33"
+8,Élevée : défaillances répétées,1 sur 8,"≥ 0,51"
+7,Élevée,1 sur 20,"≥ 0,67"
+6,Modérée : défaillances occasionnelles,1 sur 80,"≥ 0,83"
+5,Modérée,1 sur 400,"≥ 1,00"
+4,Modérée,1 sur 2 000,"≥ 1,17"
+3,Faible : défaillances isolées,1 sur 15 000,"≥ 1,33"
+2,Très faible,1 sur 150 000,"≥ 1,50"
+1,Improbable,1 sur 1 500 000 ou moins,"≥ 1,67"

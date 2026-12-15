@@ -1,0 +1,11 @@
+Note,Gravité de l'effet,Critère
+10,"Dangereux, sans signe avant-coureur","Met en jeu la sécurité ou la conformité réglementaire, sans alerte préalable."
+9,"Dangereux, avec signe avant-coureur","Met en jeu la sécurité ou la conformité réglementaire, avec une alerte préalable."
+8,Très grave,Produit inutilisable : perte de la fonction principale.
+7,Grave,Produit utilisable mais fonction principale dégradée ; client très mécontent.
+6,Modéré,Fonction de confort ou secondaire hors service ; client mécontent.
+5,Faible,Fonction secondaire dégradée ; gêne nette pour le client.
+4,Très faible,Défaut d'aspect ou de bruit remarqué par la plupart des clients.
+3,Mineur,Défaut d'aspect remarqué par environ la moitié des clients.
+2,Très mineur,Défaut remarqué seulement par un client attentif.
+1,Aucun,Pas d'effet perceptible.
