@@ -1,0 +1,301 @@
+Fournisseur de levure,Cuve n°,Durée d'ébullition (min),Température de fermentation (°C),Protéines (%),Variété de malt,Réservoir d'eau,Bière limpide
+B,1,132,29.2,12.9,1,2,Conforme
+A,4,113,24.6,9.4,4,3,Non conforme
+A,1,140,29.0,10.1,4,3,Non conforme
+A,1,64,23.7,9.4,2,2,Non conforme
+A,4,121,22.0,11.1,1,3,Conforme
+A,1,122,24.4,11.5,1,2,Non conforme
+A,1,158,21.7,9.3,1,3,Non conforme
+B,2,107,25.8,10.1,2,3,Conforme
+A,1,101,23.7,9.5,1,3,Non conforme
+A,3,156,25.8,9.4,1,3,Conforme
+A,1,153,26.3,10.5,2,2,Non conforme
+A,1,107,28.5,10.8,1,3,Non conforme
+A,2,144,25.4,10.1,5,2,Non conforme
+A,3,134,24.1,9.3,2,2,Conforme
+B,3,113,24.9,10.7,2,2,Conforme
+A,1,108,24.4,9.1,5,2,Non conforme
+A,3,122,21.2,9.6,1,3,Conforme
+A,3,141,22.6,10.2,1,3,Conforme
+B,4,147,22.1,11.8,2,2,Conforme
+B,2,174,21.4,10.2,1,3,Conforme
+A,1,144,22.1,12.8,1,3,Non conforme
+A,2,115,21.1,9.5,2,2,Non conforme
+A,3,93,25.9,10.3,2,1,Conforme
+B,1,113,25.6,9.8,1,3,Conforme
+A,1,133,30.9,13.7,1,2,Non conforme
+B,1,128,26.0,10.8,2,2,Conforme
+A,1,90,24.4,9.1,1,1,Non conforme
+B,1,192,24.5,12.5,1,2,Conforme
+A,2,179,24.2,11.1,2,1,Conforme
+A,3,148,21.2,9.5,1,0,Conforme
+B,3,124,28.5,10.3,1,2,Conforme
+A,3,115,28.0,9.5,3,2,Non conforme
+A,3,169,23.9,9.8,2,2,Conforme
+A,3,134,26.1,9.8,1,2,Conforme
+A,1,166,23.7,11.7,1,2,Non conforme
+A,2,153,24.3,10.5,1,2,Conforme
+B,1,116,23.8,10.7,3,2,Non conforme
+B,1,148,27.3,9.9,3,2,Conforme
+A,1,151,28.1,12.1,1,2,Non conforme
+A,3,140,22.1,12.0,1,3,Non conforme
+A,2,148,26.2,9.0,1,2,Conforme
+A,2,116,29.6,9.5,1,2,Non conforme
+A,2,144,24.8,11.3,2,3,Non conforme
+A,3,143,21.4,10.7,3,3,Non conforme
+A,3,155,23.7,10.4,1,3,Conforme
+A,3,123,25.7,10.7,4,3,Non conforme
+A,3,184,25.1,10.9,1,2,Conforme
+B,1,171,26.3,11.2,1,2,Non conforme
+B,3,130,29.4,9.1,1,3,Conforme
+A,3,163,24.3,9.8,3,2,Conforme
+B,3,150,27.1,9.9,1,2,Conforme
+A,1,154,23.5,9.6,3,1,Non conforme
+A,1,190,22.6,9.2,1,2,Conforme
+B,2,148,23.0,10.1,2,3,Conforme
+A,1,111,25.6,11.5,2,3,Non conforme
+A,3,191,26.3,9.8,1,2,Conforme
+A,1,137,21.6,9.3,1,3,Non conforme
+A,2,155,24.8,9.2,1,2,Conforme
+A,1,113,22.2,10.7,2,2,Conforme
+B,2,178,28.0,9.5,1,2,Conforme
+A,3,126,26.0,9.3,1,2,Conforme
+A,3,111,25.7,10.6,1,2,Conforme
+A,2,98,23.2,9.2,2,3,Non conforme
+A,1,135,28.1,10.6,4,3,Non conforme
+A,3,194,28.4,10.6,1,3,Conforme
+A,1,121,22.9,11.4,1,2,Conforme
+A,3,157,22.7,9.4,1,2,Conforme
+A,3,147,27.6,9.6,1,3,Non conforme
+A,1,195,25.4,9.3,5,2,Non conforme
+A,1,179,21.3,11.8,1,3,Non conforme
+A,2,129,22.5,10.2,1,3,Non conforme
+B,1,123,26.1,10.6,2,2,Conforme
+B,3,122,22.1,9.8,1,2,Conforme
+A,1,127,25.5,9.5,4,2,Non conforme
+A,2,166,27.7,10.1,3,3,Non conforme
+A,1,157,23.5,12.4,2,2,Non conforme
+A,1,110,24.2,11.9,3,3,Non conforme
+A,1,130,22.7,10.7,1,2,Non conforme
+A,1,142,25.7,11.8,3,3,Non conforme
+A,2,94,27.1,9.6,1,3,Conforme
+A,2,155,23.8,10.7,1,2,Non conforme
+B,3,181,29.9,9.2,1,2,Conforme
+A,2,119,23.2,9.2,1,2,Conforme
+A,1,174,25.1,9.5,1,2,Conforme
+A,1,146,24.6,11.4,1,2,Non conforme
+A,1,139,27.0,11.4,1,2,Non conforme
+B,1,150,26.6,9.8,5,2,Non conforme
+B,3,144,26.2,9.1,3,3,Conforme
+A,3,193,25.6,9.2,1,3,Conforme
+A,1,133,26.3,10.0,1,2,Non conforme
+A,2,165,20.4,9.3,1,3,Conforme
+A,3,150,22.8,9.8,1,3,Conforme
+A,1,139,25.8,10.1,1,3,Non conforme
+B,2,101,26.6,9.4,1,2,Conforme
+A,3,160,26.7,11.7,2,2,Conforme
+A,3,147,24.8,10.0,1,2,Conforme
+A,3,179,25.6,10.1,4,3,Non conforme
+A,2,155,25.7,9.3,3,3,Non conforme
+B,1,159,26.5,10.5,1,2,Conforme
+B,1,153,26.8,9.5,1,2,Conforme
+A,1,71,25.0,12.5,5,3,Non conforme
+A,1,178,21.9,10.3,3,3,Non conforme
+B,3,174,25.1,10.3,2,2,Conforme
+B,3,156,25.4,9.7,1,2,Conforme
+B,2,163,27.1,12.0,4,3,Non conforme
+A,1,200,26.4,9.2,3,2,Non conforme
+B,1,121,24.5,9.2,1,3,Conforme
+A,2,170,23.8,12.1,1,2,Conforme
+A,1,141,27.8,11.3,1,2,Conforme
+A,1,152,21.8,9.5,3,3,Non conforme
+A,2,144,22.5,9.7,1,3,Conforme
+A,2,76,27.9,10.3,1,3,Non conforme
+A,1,142,22.1,10.0,1,2,Conforme
+A,3,162,28.7,9.3,1,2,Conforme
+A,1,147,24.1,9.4,2,3,Non conforme
+A,1,160,25.9,9.8,1,3,Non conforme
+A,1,120,26.5,9.3,3,2,Non conforme
+A,3,128,23.6,10.6,1,2,Conforme
+A,1,123,24.4,9.6,2,3,Non conforme
+B,1,112,25.5,9.4,1,2,Non conforme
+B,3,190,24.3,9.1,3,2,Conforme
+A,1,150,23.8,10.2,2,2,Non conforme
+A,2,138,24.1,9.6,1,3,Non conforme
+A,3,172,24.7,10.1,4,3,Non conforme
+A,3,108,22.9,9.4,3,3,Conforme
+A,1,85,25.8,11.5,1,0,Conforme
+B,1,158,27.1,11.1,1,3,Conforme
+A,1,104,21.5,9.7,3,2,Non conforme
+A,3,146,25.7,9.7,1,3,Conforme
+B,1,132,25.3,9.1,2,1,Conforme
+B,1,113,26.7,9.4,1,2,Conforme
+B,2,127,27.0,9.1,3,2,Conforme
+A,2,140,26.2,9.1,4,2,Conforme
+A,1,146,21.9,11.7,1,2,Conforme
+A,2,137,25.9,10.1,1,2,Conforme
+A,2,130,25.0,9.4,1,3,Conforme
+A,3,105,24.1,9.1,2,0,Conforme
+B,3,107,24.9,10.1,1,3,Conforme
+A,3,117,26.6,10.0,3,2,Conforme
+B,2,121,25.8,10.3,2,3,Conforme
+A,3,159,27.2,9.5,1,3,Conforme
+A,2,142,25.1,9.4,2,2,Conforme
+A,1,116,26.1,10.4,1,2,Conforme
+A,2,187,29.7,9.2,5,2,Non conforme
+A,1,93,25.8,9.9,1,3,Conforme
+A,1,212,23.6,9.3,1,3,Non conforme
+A,1,137,25.4,9.0,2,2,Non conforme
+A,4,126,23.7,9.7,1,2,Conforme
+A,3,127,24.1,9.1,1,3,Non conforme
+B,2,87,24.2,9.4,4,3,Non conforme
+B,2,172,24.7,10.6,1,3,Conforme
+A,1,133,26.0,9.7,1,2,Conforme
+B,2,152,22.7,11.0,1,2,Conforme
+A,1,182,25.7,9.2,2,3,Non conforme
+B,1,155,28.4,10.4,3,2,Non conforme
+A,3,166,26.1,10.5,3,3,Non conforme
+A,1,148,26.2,9.3,1,2,Conforme
+A,3,94,23.6,11.1,4,2,Non conforme
+A,3,192,21.4,9.1,2,3,Non conforme
+B,2,125,25.1,9.1,2,2,Conforme
+A,2,62,25.6,9.3,1,2,Conforme
+A,3,128,22.6,10.3,1,2,Conforme
+A,4,94,23.8,9.6,1,2,Conforme
+B,1,163,30.0,9.7,3,3,Non conforme
+A,2,107,24.9,9.2,1,3,Non conforme
+A,3,179,20.8,10.7,3,2,Non conforme
+B,1,118,26.9,9.1,1,2,Conforme
+B,3,158,26.2,9.7,1,2,Conforme
+A,4,141,24.0,11.2,1,2,Conforme
+B,2,136,25.3,12.3,1,2,Conforme
+A,1,126,26.3,10.8,5,3,Non conforme
+A,1,159,25.0,9.3,2,2,Conforme
+A,3,134,29.7,9.2,1,3,Conforme
+A,2,127,30.8,9.8,2,2,Conforme
+A,1,196,31.1,9.8,3,2,Non conforme
+B,1,185,25.4,9.9,2,2,Conforme
+A,1,195,24.0,10.8,2,3,Non conforme
+B,1,150,27.3,10.4,2,2,Non conforme
+A,2,137,22.0,10.9,1,3,Non conforme
+A,1,108,27.2,9.3,3,3,Non conforme
+A,3,116,25.5,10.8,1,3,Conforme
+B,2,125,26.5,9.3,3,3,Conforme
+B,1,112,26.5,11.8,1,2,Non conforme
+A,1,151,26.2,9.6,1,3,Non conforme
+A,1,145,22.0,10.4,3,2,Non conforme
+A,3,143,21.8,9.5,1,3,Conforme
+A,1,147,26.1,11.1,1,2,Conforme
+B,1,103,24.8,10.1,5,2,Non conforme
+B,2,139,22.1,9.1,1,2,Conforme
+A,3,139,23.5,9.8,5,3,Non conforme
+A,4,140,26.0,9.3,1,3,Conforme
+A,1,106,27.4,11.8,1,2,Non conforme
+A,2,121,24.4,10.3,5,2,Non conforme
+A,4,137,22.2,9.1,1,2,Conforme
+A,3,145,25.4,9.5,4,1,Conforme
+A,1,107,27.1,10.4,2,2,Non conforme
+A,1,178,23.5,10.0,1,2,Conforme
+B,1,178,26.0,10.6,3,2,Non conforme
+A,2,159,25.1,9.4,1,1,Conforme
+A,3,183,27.4,9.3,1,1,Conforme
+A,2,124,24.1,10.4,2,3,Non conforme
+A,1,141,19.1,10.3,1,2,Non conforme
+A,1,159,25.8,10.0,1,2,Non conforme
+B,4,144,27.8,9.2,2,3,Conforme
+A,1,152,25.0,9.8,2,2,Non conforme
+A,1,119,29.8,10.7,3,2,Non conforme
+A,2,163,25.6,11.0,1,2,Conforme
+B,4,161,24.7,9.9,1,2,Conforme
+B,3,133,25.0,9.5,5,2,Non conforme
+A,3,75,25.1,9.7,3,2,Non conforme
+A,1,151,26.8,11.5,1,2,Non conforme
+A,2,140,24.8,9.2,1,3,Conforme
+A,2,177,20.3,9.6,3,2,Non conforme
+A,1,162,26.9,9.8,2,2,Non conforme
+A,1,139,23.8,10.2,3,2,Non conforme
+B,2,164,22.5,10.2,2,2,Conforme
+A,2,113,26.1,10.2,3,2,Non conforme
+B,1,151,24.2,9.1,2,3,Conforme
+B,3,155,24.1,10.4,1,3,Conforme
+A,1,109,21.3,9.4,1,2,Conforme
+A,3,160,26.4,10.9,2,2,Conforme
+A,2,150,25.2,9.7,1,2,Non conforme
+A,1,180,28.5,9.1,2,2,Non conforme
+A,2,174,26.1,9.1,1,2,Conforme
+B,1,121,28.4,9.9,4,2,Non conforme
+A,1,112,23.8,9.0,2,2,Non conforme
+B,3,75,25.9,9.8,3,2,Conforme
+A,2,166,18.9,9.0,2,1,Conforme
+A,3,174,26.4,10.8,4,2,Conforme
+B,2,155,22.2,9.4,1,3,Conforme
+A,3,129,25.1,9.8,2,3,Non conforme
+A,3,136,25.7,11.0,4,1,Non conforme
+A,2,113,28.2,9.1,1,3,Conforme
+A,2,96,23.4,10.2,4,2,Non conforme
+A,3,129,25.3,10.0,1,2,Conforme
+A,3,156,27.9,10.5,4,3,Non conforme
+A,2,157,25.0,9.9,4,2,Non conforme
+A,1,128,25.0,9.7,1,3,Conforme
+A,2,137,22.2,11.1,1,3,Conforme
+B,1,119,21.8,9.1,3,3,Conforme
+B,3,152,25.9,9.6,1,2,Conforme
+A,3,159,25.5,10.9,4,1,Conforme
+A,2,172,24.5,9.3,1,2,Conforme
+B,2,150,20.9,9.7,1,2,Conforme
+A,2,125,22.8,9.2,1,2,Conforme
+A,1,133,24.8,10.3,1,3,Non conforme
+A,2,185,26.2,9.5,3,3,Non conforme
+B,1,147,23.5,9.6,1,3,Non conforme
+A,3,146,25.4,10.1,2,2,Conforme
+B,2,158,25.3,10.0,1,3,Conforme
+B,1,144,24.6,11.2,1,2,Conforme
+A,4,98,24.1,9.3,1,2,Conforme
+B,2,170,25.2,11.7,1,3,Conforme
+A,2,99,24.3,9.8,1,2,Conforme
+A,3,86,23.8,10.6,2,3,Non conforme
+A,1,131,22.3,9.7,2,2,Non conforme
+A,1,191,26.5,9.6,2,2,Non conforme
+A,2,68,24.0,10.0,1,3,Non conforme
+A,1,157,28.7,9.2,2,3,Non conforme
+A,1,185,25.0,10.2,3,2,Non conforme
+A,2,162,24.6,10.0,1,0,Conforme
+A,1,158,24.0,10.9,1,2,Conforme
+B,1,174,23.1,12.6,1,3,Non conforme
+A,1,144,23.5,9.3,3,2,Non conforme
+B,3,180,23.4,9.5,1,2,Conforme
+B,2,103,24.7,13.9,2,2,Conforme
+A,2,108,26.4,9.6,1,1,Conforme
+B,1,124,21.5,10.3,1,2,Conforme
+A,1,128,27.4,10.6,3,3,Non conforme
+A,1,144,26.4,9.3,1,2,Conforme
+A,1,123,27.3,9.4,3,3,Non conforme
+B,3,111,22.5,10.8,1,2,Conforme
+A,2,87,25.5,10.3,2,2,Non conforme
+B,3,133,28.2,9.3,1,2,Conforme
+B,2,88,25.4,11.6,1,3,Non conforme
+A,2,172,23.2,10.5,5,3,Non conforme
+A,1,158,24.0,10.2,1,3,Non conforme
+B,3,187,24.8,9.2,4,0,Conforme
+A,1,123,21.3,9.0,1,3,Non conforme
+A,1,118,25.8,10.2,3,3,Non conforme
+A,1,166,25.7,10.3,3,2,Non conforme
+B,3,134,26.7,9.3,1,1,Conforme
+B,1,137,27.3,9.6,1,2,Conforme
+B,1,204,20.6,9.2,1,2,Conforme
+A,2,141,23.5,11.9,1,1,Conforme
+B,4,145,25.4,9.8,2,3,Conforme
+A,1,150,22.5,10.0,3,3,Non conforme
+A,3,148,23.8,9.9,2,2,Conforme
+A,1,60,28.6,9.8,2,2,Non conforme
+A,2,125,26.2,9.7,4,3,Non conforme
+A,1,182,26.4,9.5,1,2,Non conforme
+B,1,122,23.0,11.5,3,2,Non conforme
+B,1,121,28.1,10.2,2,1,Conforme
+B,1,113,25.0,9.3,1,3,Conforme
+B,1,138,26.1,11.2,1,2,Conforme
+A,3,142,22.6,9.1,4,3,Non conforme
+B,3,174,18.7,9.0,1,3,Conforme
+B,2,207,24.3,9.3,3,2,Non conforme
+B,1,127,25.1,9.4,2,2,Conforme
+B,1,151,24.9,9.7,1,2,Conforme

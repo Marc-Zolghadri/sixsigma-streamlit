@@ -11,7 +11,7 @@ Les mêmes jeux sont proposés dans chaque outil du site (choix « Jeu de donné
 - Un **jeu** correspond à un classeur (un fichier).
 - Un classeur peut contenir plusieurs **feuilles**. Par exemple, les mêmes données « en colonnes » et « empilées », ou les données avant et après une amélioration.
 - Les noms indiquent l'usage :
-  - noms en anglais (par exemple *Capability*, *SPC*, *ANOVA*) : jeux historiques du cours ;
+  - préfixe **ISAE-Supmeca-MZ-** (par exemple *ISAE-Supmeca-MZ-Capability-CD*) : jeux d'illustration du cours, propres à ISAE-Supméca ;
   - préfixes **EX1** à **EX5** : jeux du cahier d'exercices, un préfixe par chapitre DMAIC ;
   - préfixe **CENTAURE** : jeux de l'étude de cas Centaure ;
   - autres préfixes : travaux dirigés (par exemple MSPR).
